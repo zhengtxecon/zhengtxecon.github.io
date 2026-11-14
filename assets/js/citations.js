@@ -15,7 +15,7 @@
             document.getElementById('menu-icon-close').classList.toggle('hidden', closed);
         });
         try {
-            const response = await fetch('assets/data/citations.json');
+            const response = await fetch('assets/data/citations.json', { cache: 'no-cache' });
             if (!response.ok) throw new Error('Citation data unavailable');
             const data = await response.json();
             const snapshots = data.snapshots;
