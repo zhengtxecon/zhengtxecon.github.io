@@ -1,8 +1,8 @@
 {
-  "observed_date": "2026-11-14",
-  "total": 69,
-  "google_scholar_raw": 23,
-  "cnki_raw": 46,
+  "observed_date": "2026-12-07",
+  "total": 72,
+  "google_scholar_raw": 25,
+  "cnki_raw": 47,
   "annual_allocated_total": 61,
   "unallocated_year_count": 1,
   "annual": [
@@ -86,6 +86,16 @@
       "total": 69,
       "counting_method": "raw_sum",
       "source": "Live Google Scholar profile All citations (23) and CNKI overseas target-paper direct citing documents (46), checked on 2026-11-14 Europe/London. CNKI DOI: 10.14167/j.zjss.2021.06.005; secondary citing documents (501) excluded.",
+      "scholar_url": "https://scholar.google.com/citations?user=yMayrcEAAAAJ",
+      "cnki_url": "https://oversea.cnki.net/kcms2/article/abstract?v=rKlgysdybStDadSMjBUFTTEGq-6EDzi7itvvF5lz31Xz03yoNpb_soCkE2OCnniyU9YDbjroqjMycHUVTAUuo-xJmfnOd4wEvpRa6RIKhdxxAUfVdJQoxm3Tmkn0hB_aIEmElZMjGqiKKmqCl8szNJziHTx4pcbNeXMLnXPj_1aRU0MecPpsZg==&uniplatform=OVERSEA&language=CHS&anchor=citnet"
+    },
+    {
+      "date": "2026-12-07",
+      "scholar": 25,
+      "cnki": 47,
+      "total": 72,
+      "counting_method": "raw_sum",
+      "source": "Live Google Scholar All citations and CNKI Overseas direct citing documents, checked on 2026-12-07 Europe/London. CNKI DOI: 10.14167/j.zjss.2021.06.005; secondary citing documents (524) excluded.",
       "scholar_url": "https://scholar.google.com/citations?user=yMayrcEAAAAJ",
       "cnki_url": "https://oversea.cnki.net/kcms2/article/abstract?v=rKlgysdybStDadSMjBUFTTEGq-6EDzi7itvvF5lz31Xz03yoNpb_soCkE2OCnniyU9YDbjroqjMycHUVTAUuo-xJmfnOd4wEvpRa6RIKhdxxAUfVdJQoxm3Tmkn0hB_aIEmElZMjGqiKKmqCl8szNJziHTx4pcbNeXMLnXPj_1aRU0MecPpsZg==&uniplatform=OVERSEA&language=CHS&anchor=citnet"
     }
