@@ -39,7 +39,8 @@
                 const rawHref = link.getAttribute('href');
                 const target = new URL(rawHref, window.location.href).pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '');
                 const isDirectoryLink = /\/$/.test(rawHref);
-                if (here === target || (isDirectoryLink && here.startsWith(target + '/'))) {
+                const isBlogPage = /(?:^|\/)blog\.html$/.test(target) && here.startsWith(target.replace(/blog\.html$/, 'blog/'));
+                if (here === target || isBlogPage || (isDirectoryLink && here.startsWith(target + '/'))) {
                     link.classList.add('is-active');
                     link.classList.replace('text-slate-700', 'text-slate-900');
                     link.setAttribute('aria-current', 'page');

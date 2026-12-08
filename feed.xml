@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Tianxiang Zheng · Blog &amp; Updates</title>
+    <title>Tianxiang Zheng · News</title>
     <link>https://zhengtxecon.github.io/</link>
     <atom:link href="https://zhengtxecon.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Thoughts, updates, and tools from Tianxiang Zheng on applied microeconomics, labour, development, teaching, and AI workflows.</description>
     <language>en-GB</language>
-    <lastBuildDate>Wed, 13 May 2026 04:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Sep 2026 00:00:00 +0100</lastBuildDate>
+
+    <item>
+      <title>Lead Teaching Assistant for ECON0002 Economics, 2026–2027</title>
+      <link>https://zhengtxecon.github.io/blog-teaching.html#econ0002-lead-ta-2026</link>
+      <guid isPermaLink="true">https://zhengtxecon.github.io/blog-teaching.html#econ0002-lead-ta-2026</guid>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 +0100</pubDate>
+      <category>Teaching Updates</category>
+      <description>I will be the Lead Teaching Assistant for ECON0002 Economics at University College London in the 2026–2027 academic year.</description>
+    </item>
 
     <item>
       <title>Beyond the Usage Bar: Estimating Codex Tokens with ccusage</title>
@@ -60,16 +69,6 @@
       <category>Research Updates</category>
       <category>Firm technology adoption</category>
       <description><![CDATA[An extended abstract using LLM-based MD&A text extraction to study data usage, technology adoption, and firm dynamics among Chinese listed firms.]]></description>
-    </item>
-
-    <item>
-      <title>Reproducible econometrics sprints</title>
-      <link>https://zhengtxecon.github.io/teaching.html#resources</link>
-      <guid isPermaLink="false">teaching-updates-sprint</guid>
-      <pubDate>Sun, 03 Nov 2024 09:00:00 +0000</pubDate>
-      <category>Teaching Updates</category>
-      <category>Reproducibility</category>
-      <description><![CDATA[A teaching lab note on bringing software-engineering rituals to student research projects with manageable guardrails.]]></description>
     </item>
 
   </channel>
