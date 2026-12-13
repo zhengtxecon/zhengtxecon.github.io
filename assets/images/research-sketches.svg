@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M-1 1l2-2M0 3l3-3M2 4l2-2" stroke="currentColor" stroke-width=".7"/>
+    </pattern>
+    <g id="sash">
+      <path d="M-1 0h9M0 1h7v12H0ZM-1 14h9M3.5 1v12M0 7h7"/>
+      <path d="M1 2h5v4H1Z" fill="currentColor" opacity=".2"/>
+    </g>
+    <g id="terrace">
+      <path d="M0 86V32h31v54M-1 32h33v3H-1ZM2 31l5-12h18l5 12M3 27V14h4v5M2 14h6" />
+      <path d="M5 30l4-10h15l4 10Z" fill="url(#hatch)"/>
+      <path d="M0 38h31M0 59h31M0 62h31M0 82h15M20 86V66h7v20M20 71h7"/>
+      <use href="#sash" x="5" y="41"/><use href="#sash" x="19" y="41"/>
+      <use href="#sash" x="5" y="65"/>
+    </g>
+    <g id="tree">
+      <path d="M0 85V51m0 20-7-9M0 64l5-8M0 73l6-6"/>
+      <path d="M-1 75C-20 75-11 46 0 35C12 49 18 72 1 75Z"/>
+      <path d="M3 74Q14 64 1 38Q22 69 3 74Z" fill="url(#hatch)"/>
+    </g>
+    <path id="base" d="M8 86H128M21 89h34m9 0h53m-78 3h35"/>
+  </defs>
+
+  <symbol id="pricing-formats" viewBox="0 0 136 102">
+    <use href="#terrace" x="21"/><use href="#terrace" x="52"/><use href="#terrace" x="83"/>
+    <path d="M13 32H4M14 59H8m112-27h11m-11 27h5M37 5v8m31-4v4m30-8v8" stroke-dasharray="2 3"/>
+    <use href="#base"/>
+  </symbol>
+
+  <symbol id="housing-search" viewBox="0 0 136 102">
+    <path d="M34 86V48l25-25 25 25v38M28 49l31-31 32 31M59 18h24l29 31H87M84 52h22v34M86 25V14h6v20M85 14h8"/>
+    <path d="M61 20h20l27 28H89Z" fill="url(#hatch)"/>
+    <path d="M85 54h20v30H85Z" fill="currentColor" opacity=".12"/>
+    <path d="M54 86V64h10v22M54 69h10M34 60h50M33 82h20m12 0h19M51 83h16M56 39h6v7h-6Z"/>
+    <use href="#sash" x="40" y="64"/><use href="#sash" x="70" y="64"/>
+    <use href="#sash" x="92" y="63"/><use href="#tree" x="19"/>
+    <use href="#tree" transform="translate(118 18) scale(.8)"/>
+    <use href="#base"/>
+  </symbol>
+
+  <symbol id="generative-ai" viewBox="0 0 136 102">
+    <path d="M15 19h33v50H15ZM19 15h33v50m-29-54h33v50M21 26h12m-12 4h21m-21 5h16m-16 8h20m-20 5h13m-13 4h20m-20 8h15"/>
+    <path d="M25 74h27M34 79h23M19 79h8M12 85h97M77 11v68m30-68v68" stroke-dasharray="2 3" opacity=".55"/>
+    <path d="M56 24 77 18 107 45 77 72 56 58M56 24 77 45 56 58M56 41 77 18 107 72 77 45 107 18 77 72 56 41M77 18h30M77 72h30M77 45h30M107 18l17 27-17 27m0-27h17"/>
+    <g fill="#bad1eb">
+      <circle cx="77" cy="18" r="4"/><circle cx="77" cy="45" r="4"/><circle cx="77" cy="72" r="4"/>
+      <circle cx="107" cy="18" r="4"/><circle cx="107" cy="45" r="4"/><circle cx="107" cy="72" r="4"/>
+      <circle cx="124" cy="45" r="3"/>
+    </g>
+  </symbol>
+
+  <symbol id="flexible-working" viewBox="0 0 136 102">
+    <use href="#base"/>
+    <path d="M18 85v-3q11-6 24 0v3M26 79 13 49l23-23 3 4-20 20 12 28M22 58l-4 4m7 1-5 4m8 1-5 4"/>
+    <circle cx="16" cy="49" r="4" fill="#bdd3e9"/>
+    <path d="M36 29q7-14 16-4l12 3-19 19-3-12Z" fill="url(#hatch)"/>
+    <path d="M49 43q10 3 11-10m-6 14 3 12m5-16 10 11m-6-16 10 4" stroke-dasharray="2 3"/>
+    <path d="M48 85v-6h54v6M55 79v-6h52v6M51 73v-6h48v6M58 70h33M64 76h36M54 82h38"/>
+    <circle cx="97" cy="39" r="23"/><circle cx="97" cy="39" r="20"/>
+    <path d="M97 22v3m0 28v3m-17-17h3m28 0h3M97 27v12l10 6M83 24l3 3m22 23 3 3m-28 0 3-3m22-23 3-3"/>
+    <circle cx="97" cy="39" r="1.8" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="industrial-robots" viewBox="0 0 136 102">
+    <use href="#base"/>
+    <path d="M16 85v-7h35v7M21 78l3-13h19l4 13M18 81h31M23 74h22" fill="url(#hatch)"/>
+    <path d="M24 60 45 20l20 12-23 37ZM32 57l17-28m-12 31 17-27M55 16l43 11-3 13-44-2Z"/>
+    <path d="M65 23l24 6-1 5-26-1ZM101 34v14H90V38M88 48h15v5H88ZM90 53l-5 9 4 5m12-14 5 9-4 5"/>
+    <g fill="#bfd4eb">
+      <circle cx="34" cy="62" r="10"/><circle cx="54" cy="27" r="12"/><circle cx="96" cy="33" r="7"/>
+    </g>
+    <circle cx="34" cy="62" r="5"/><circle cx="54" cy="27" r="6"/><circle cx="96" cy="33" r="3"/>
+    <path d="M80 85V73h31v12ZM87 76h17M59 10Q111 5 123 48M96 58v14" stroke-dasharray="3 3"/>
+  </symbol>
+</svg>
