@@ -1,17 +1,293 @@
-/* Teaching: course records and one concise award line. */
-.teaching-main { padding-bottom: 4rem; }
-.content-page .teaching-page-header { padding-bottom: 2rem; }
-.teaching-course .teaching-award { margin-top: 0.25rem; color: var(--blue-800); font-weight: 600; }
-.teaching-course-list { display: flex; flex-direction: column; gap: 1rem; }
-.teaching-course { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); }
-.teaching-course h3 { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.4; color: var(--slate-900); }
-.teaching-course p { margin: 0; font-size: 0.9375rem; line-height: 1.65; }
-.teaching-course-context { color: var(--slate-700); }
-.teaching-role { color: var(--slate-700); }
-.teaching-lecturer { color: var(--slate-800); overflow-wrap: anywhere; }
-.teaching-lecturer span { display: block; color: var(--slate-600); font-size: 0.75rem; margin-bottom: 0.2rem; }
-.teaching-contact { margin-top: 2rem; font-size: 0.875rem; }
-.teaching-contact a { color: var(--blue-700); text-underline-offset: 3px; }
+.teaching-main {
+    --ink: #132f58;
+    --course-blue: #193d95;
+    --rule: 1px solid rgb(60 91 138 / 17%);
+    --gutter: clamp(1.5rem, 3.15vw, 2.75rem);
+    padding: var(--header-height) 0 4rem;
+    background: linear-gradient(155deg, rgb(48 79 119 / 16%), rgb(54 94 145 / 7%) 45%, rgb(60 103 155 / 19%));
+}
 
-.teaching-lecturer a { color: var(--blue-700); text-decoration: underline; text-decoration-color: #93c5fd; text-underline-offset: 3px; }
-.teaching-lecturer a:hover { color: var(--blue-800); text-decoration-color: currentColor; }
+.teaching-main :is(h1, h2, article, #courses, #awards) { scroll-margin-top: calc(var(--header-height) + 1.5rem); }
+
+.teaching-page-header .shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: clamp(13rem, 19.8vw, 15.75rem);
+    padding: 1.75rem var(--gutter) 1.5rem;
+}
+
+.teaching-page-header .portico {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 67%;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, black 25% 76%, transparent);
+}
+
+.teaching-page-header h1 {
+    position: relative;
+    margin: 0 0 1.375rem -.04em;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(5rem, 8.5vw, 7.25rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: .93;
+    letter-spacing: -.055em;
+    color: var(--ink);
+}
+
+.teaching-award {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--ink);
+    font-size: .9375rem;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+.teaching-award .laurel { width: 2.75rem; flex: none; color: var(--blue-800); }
+.teaching-award iconify-icon { flex: none; color: var(--blue-700); }
+
+.award-label {
+    display: block;
+    margin-bottom: .1875rem;
+    color: var(--blue-800);
+    font-size: .65625rem;
+    font-weight: 600;
+    letter-spacing: .135em;
+    text-transform: uppercase;
+}
+
+/* A continuous catalogue with the same columns for both schools. */
+#courses {
+    padding: 0 var(--gutter) .625rem;
+    /* Keep the shared surface blur and let the photograph show through. */
+    background: linear-gradient(155deg, rgb(242 248 255 / 60%), rgb(237 245 255 / 70%));
+    border-color: rgb(255 255 255 / 46%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 18px 48px -16px rgb(13 35 67 / 32%);
+}
+
+.teaching-school h2 {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.5rem 0 .375rem;
+    font-size: clamp(1.5rem, 2.1vw, 1.8rem);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    color: var(--ink);
+}
+
+.teaching-school h2::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid rgb(49 91 151 / 32%);
+}
+
+.teaching-school + .teaching-school { margin-top: .5rem; }
+.teaching-course {
+    position: relative;
+    padding: 1.0625rem 0 1.0625rem 4.875rem;
+    color: var(--slate-700);
+    font-size: .875rem;
+    line-height: 1.55;
+}
+
+.teaching-course + .teaching-course { border-top: var(--rule); }
+.teaching-course::before {
+    content: "";
+    position: absolute;
+    inset: 0 -1.125rem;
+    border-radius: .6rem;
+    background: linear-gradient(90deg, rgb(75 137 225 / 17%), rgb(119 175 247 / 9%));
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.teaching-course:is(:hover, :focus-within, :target)::before { opacity: .8; }
+.teaching-course:target::before { box-shadow: inset 3px 0 rgb(43 96 178 / 70%); }
+
+.teaching-course h3 {
+    margin: 0 0 .375rem;
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    text-wrap: pretty;
+    letter-spacing: -.015em;
+}
+
+.course-code {
+    font-size: .88em;
+    color: var(--course-blue);
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+.course-level {
+    color: var(--slate-700);
+    font-size: .85em;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.course-year {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(19rem, 26vw, 22.5rem);
+    column-gap: 1.5rem;
+}
+
+.course-year + .course-year { margin-top: .375rem; }
+.course-year p { grid-area: 1 / 1; }
+.course-year p:has(a + a) { padding-left: 5.25rem; text-indent: -5.25rem; }
+.course-year p span {
+    margin-right: .375rem;
+    padding-right: .625rem;
+    border-right: var(--rule);
+    font-size: .8125rem;
+}
+
+.course-year a {
+    display: inline-block;
+    max-width: 100%;
+    text-indent: 0;
+    color: var(--slate-700);
+    text-decoration: underline;
+    text-decoration-color: rgb(29 78 216 / 30%);
+    text-underline-offset: 3px;
+}
+
+.teaching-roles {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: .75rem;
+}
+
+.teaching-roles dt { font-variant-numeric: tabular-nums; }
+.teaching-roles strong { color: var(--course-blue); }
+.teaching-main a:hover { color: var(--course-blue); text-decoration-color: currentColor; }
+.teaching-main + #contact footer {
+    background-color: rgb(228 238 250 / 74%);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+}
+
+/* Small, illustrative diagrams. The course data is always visible. */
+.course-figure {
+    position: absolute;
+    top: 1.3125rem;
+    left: 0;
+    width: 3.375rem;
+    fill: none;
+    color: #285fbb;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.course-figure .axes { stroke: #7694bc; stroke-width: 1; }
+.course-figure .guide { stroke-dasharray: 2 3; stroke-width: 1; }
+.course-figure .secondary { stroke: #659bed; }
+.course-figure .wash { stroke: none; fill: rgb(94 156 251 / 16%); }
+.course-figure circle { stroke: none; fill: currentColor; }
+
+@media (max-width: 69rem) {
+    .course-year { grid-template-columns: 1fr; row-gap: .25rem; }
+    .course-year p { grid-area: auto; }
+    .course-year + .course-year { margin-top: .75rem; }
+    .teaching-page-header .portico { width: 62%; right: -2%; }
+    .course-year p:has(a + a) { padding-left: 0; text-indent: 0; }
+}
+
+@media (max-width: 55rem) {
+    .teaching-page-header .portico { width: 60%; right: -3%; mask-image: linear-gradient(90deg, transparent 13%, black 35% 76%, transparent); }
+    .teaching-page-header h1 { font-size: 4.5rem; }
+    .teaching-award { font-size: .875rem; gap: .5rem; }
+    .award-label { font-size: .625rem; letter-spacing: .09em; }
+}
+
+@media (max-width: 44rem) {
+    .teaching-main { --gutter: 1.125rem; padding-bottom: 2rem; }
+    .teaching-page-header .shell {
+        align-items: center;
+        padding: 2rem 0 calc(29% + .5rem);
+        min-height: 0;
+    }
+    .teaching-page-header h1 { font-size: clamp(3.75rem, 16vw, 5rem); margin-bottom: .875rem; }
+    .teaching-page-header .portico { width: 100%; right: 0; mask-image: linear-gradient(90deg, transparent, black 20% 80%, transparent); }
+    .teaching-award .laurel { width: 2rem; }
+    .teaching-award { font-size: .8125rem; }
+    .award-label { font-size: .5625rem; }
+    .teaching-school h2 { gap: .75rem; font-size: 1.3125rem; text-wrap: balance; }
+    .teaching-course { padding: 1.125rem 0; }
+    .teaching-course::before { inset-inline: -.625rem; }
+    .course-figure { width: 2.5rem; top: 1.25rem; }
+    .teaching-course h3 {
+        display: block;
+        align-content: center;
+        min-height: 2.25rem;
+        margin: 0 0 .75rem 3.25rem;
+        font-size: 1.0625rem;
+    }
+    .teaching-roles { grid-template-columns: 5.25rem 1fr; gap: .5rem; }
+    .course-year p:has(a + a) span { display: block; border: 0; }
+}
+
+@media (max-width: 23rem) {
+    .teaching-main { --gutter: .875rem; }
+    .teaching-award { gap: .375rem; }
+    .teaching-award iconify-icon { display: none; }
+    .teaching-school h2 { font-size: 1.1875rem; gap: .375rem; }
+    .teaching-course { font-size: .8125rem; }
+    .teaching-roles { grid-template-columns: 4.75rem 1fr; }
+    .course-level { display: inline-block; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes enter {
+        from { opacity: 0; transform: translateY(12px); }
+    }
+    @keyframes plot {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+    }
+    .teaching-page-header h1, .teaching-award, .teaching-course {
+        animation: enter .65s cubic-bezier(.16, 1, .3, 1) backwards;
+    }
+    .teaching-award { animation-delay: 100ms; }
+    .teaching-course:nth-of-type(2) { animation-delay: 60ms; }
+    .teaching-course:nth-of-type(3) { animation-delay: 120ms; }
+    .teaching-course:nth-of-type(4) { animation-delay: 180ms; }
+    .teaching-course:nth-of-type(5) { animation-delay: 240ms; }
+    .teaching-course:is(:hover, :focus-within, :target) .trace {
+        stroke-dasharray: 1;
+        animation: plot .75s cubic-bezier(.2,.7,.25,1);
+    }
+    @supports (animation-timeline: view()) {
+        @keyframes reveal-figure {
+            from { clip-path: inset(0 100% 0 0); }
+            to { clip-path: inset(0); }
+        }
+        .course-figure {
+            animation: reveal-figure linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 100%;
+        }
+    }
+    .teaching-course::before { transition: opacity .25s ease; }
+    .teaching-main a { transition: color .18s ease, text-decoration-color .18s ease; }
+    .teaching-award iconify-icon { transition: transform .3s ease; }
+    .teaching-award:is(:hover, :focus-visible) iconify-icon { transform: translate(3px, 3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #courses { transition: none; }
+}
