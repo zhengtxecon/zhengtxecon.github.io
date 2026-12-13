@@ -13,7 +13,7 @@
     const requested = new URL(location.href).searchParams.get('view');
     let saved;
     try { saved = localStorage.getItem(key); } catch {}
-    root.dataset.view = valid(requested) ? requested : valid(saved) ? saved : 'glass';
+    root.dataset.view = valid(requested) ? requested : valid(saved) ? saved : 'classic';
     root.toggleAttribute('data-reading', root.dataset.view !== 'glass');
     function loadClassicType() {
         if (document.getElementById('classic-type')) return;
