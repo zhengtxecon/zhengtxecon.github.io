@@ -5,9 +5,9 @@
     const key = 'tz-site-view';
     const base = new URL('../../', document.currentScript.src);
     const views = [
-        ['classic', 'Classic', 'book-open'],
-        ['glass', 'Glass', 'layers'],
-        ['immersive', 'Immersive', 'box']
+        ['classic', 'Classic'],
+        ['glass', 'Glass'],
+        ['immersive', 'Immersive']
     ];
     const valid = value => views.some(([id]) => id === value);
     const requested = new URL(location.href).searchParams.get('view');
@@ -33,10 +33,14 @@
         const picker = document.createElement('details');
         picker.className = 'view-picker';
         picker.innerHTML = `<summary aria-label="Switch view">
-            <iconify-icon width="16" aria-hidden="true"></iconify-icon><span></span>
-            <svg width="11" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        </summary><div role="group" aria-label="Website view">${views.map(([id,label,icon]) =>
-            `<button type="button" data-mode="${id}"><iconify-icon icon="lucide:${icon}" width="16" aria-hidden="true"></iconify-icon>${label}</button>`
+            <span class="view-prism" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="view-label">Switch view</span>
+            <svg width="10" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </summary><div role="group" aria-label="Website view">${views.map(([id,label]) =>
+            `<button type="button" data-mode="${id}">
+                <span class="view-preview" aria-hidden="true"><i></i></span>
+                <span>${label}</span>
+            </button>`
         ).join('')}</div>`;
         const trigger = picker.querySelector('summary');
         const options = picker.querySelectorAll('button');
@@ -72,9 +76,11 @@
         });
 
         let study;
-        function openStudy() {
+        function openStudy(prepare = false) {
             const stage = document.createElement('div');
             stage.id = 'study';
+            stage.toggleAttribute('data-preparing', prepare);
+            stage.inert = prepare;
             stage.setAttribute('role', 'region');
             stage.setAttribute('aria-label', 'Interactive study');
             const page = location.pathname.split('/').pop() || 'index.html';
@@ -87,38 +93,65 @@
             content.before(stage);
             const controller = new AbortController();
             const signal = controller.signal;
-            study = { close() { controller.abort(); stage.remove(); } };
-            import(new URL('assets/js/study.js', base)).then(module => {
-                if (!signal.aborted) module.showStudy({ stage, section, base, signal, content });
+            const session = {
+                stage,
+                close() { controller.abort(); stage.remove(); },
+                reveal() { stage.inert = false; stage.removeAttribute('data-preparing'); }
+            };
+            study = session;
+            session.ready = import(new URL('assets/js/study.js', base)).then(module => {
+                if (signal.aborted) return;
+                session.portraitRect = module.showStudy({ stage, section, base, signal, content });
+                // Let WebGL draw before capturing the destination of the transition.
+                return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
             }).catch(error => {
                 if (signal.aborted) return;
                 console.warn('Study unavailable', error);
                 stage.className = 'study-unavailable';
                 stage.innerHTML = '<p role="status">The 3D study could not load. You can still read this page below.</p>';
             });
+            return session;
         }
 
-        function apply(mode, initial = false) {
+        // During a View Transition hit testing returns the root, so locate the
+        // reader's paragraph or entry before asking the browser for a snapshot.
+        function readingPosition() {
+            if (scrollY <= 80) return null;
+            const point = document.elementFromPoint(innerWidth / 2, 100);
+            if (point?.closest('#study')) return null;
+            const entries = 'article:not(.blog-post), .entry, .note, .blog-post-content :is(p,h2,h3,pre,li), .cv-sections h2';
+            const marker = point?.closest(entries) || Array.from(main.querySelectorAll(entries)).find(el => {
+                const rect = el.getBoundingClientRect();
+                return rect.bottom > 100 && rect.top < innerHeight;
+            }) || point?.closest('main section');
+            return marker && main.contains(marker) ? { marker, top: marker.getBoundingClientRect().top } : null;
+        }
+
+        function apply(mode, initial = false, position = initial ? null : readingPosition()) {
             if (mode === 'classic' && !initial) loadClassicType();
-            const [id, label, icon] = views.find(([id]) => id === mode);
-            const marker = !initial && scrollY > 80 && document.elementFromPoint(innerWidth / 2, 100)
-                ?.closest('article, main section, .blog-post-content p, .entry, .note');
-            const top = marker && marker.getBoundingClientRect().top;
+            const [id, label] = views.find(([id]) => id === mode);
             root.dataset.view = id;
             root.toggleAttribute('data-reading', id !== 'glass');
-            trigger.querySelector('span').textContent = label;
-            trigger.querySelector('iconify-icon').setAttribute('icon', 'lucide:' + icon);
             trigger.setAttribute('aria-label', 'Switch view, current view ' + label);
             options.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === id));
             if (mode === 'immersive') {
                 if (!study) openStudy();
+                study.reveal();
             } else {
                 study?.close();
                 study = null;
             }
             if (mode === 'glass') window.dispatchEvent(new Event('glassvisible'));
             if (!initial) {
-                if (marker && main.contains(marker)) {
+                // Skip page-load entrances before measuring the destination.
+                if (root.dataset.reflow) {
+                    for (const animation of document.getAnimations()) {
+                        if (animation instanceof CSSAnimation && animation.effect?.target?.closest('main,header,section')
+                            && animation.effect.getTiming().iterations === 1) animation.finish();
+                    }
+                }
+                if (position) {
+                    const {marker,top} = position;
                     window.scrollBy({ top: marker.getBoundingClientRect().top - top, behavior: 'instant' });
                 } else if (location.hash && document.getElementById(location.hash.slice(1))) {
                     document.getElementById(location.hash.slice(1)).scrollIntoView({behavior: 'instant'});
@@ -129,6 +162,115 @@
             }
         }
         apply(root.dataset.view, true);
+
+        // Give matching elements the same identity before and after layout. Limit
+        // snapshots to the visible part of the document, even on long CVs and posts.
+        const shared = [
+            '#main-nav .nav-brand', '#main-nav .nav-link', '#main-nav .nav-btn',
+            '.greeting', '.affiliation', '.bio', '.actions a', '.interests', '.note', '.research-intro p',
+            '.section-heading', '.paper', '.teaching-award', '.teaching-school h2', '.teaching-course',
+            '.cv-actions', '.cv-side', '.cv-sections > section', '.contact-card', '.citation-stat',
+            '.collection-card', '.blog-post-content > p', 'main article.reveal'
+        ].join(',');
+        const named = new Map();
+        function nameVisible(element, name) {
+            if (!element) return;
+            const box = element.getBoundingClientRect();
+            if (!box.width || !box.height || box.bottom < 0 || box.top > innerHeight || box.height > innerHeight * 2) return;
+            named.set(element, name);
+        }
+        function measure() {
+            nameVisible(picker, 'switcher');
+            document.querySelectorAll(shared).forEach((element, i) => nameVisible(element, 'item-' + i));
+            const stage = study?.stage;
+            const inRoom = stage && !stage.inert && stage.getBoundingClientRect().bottom > 100;
+            const title = inRoom && stage.querySelector('.study-title');
+            nameVisible(title?.offsetWidth ? title : document.querySelector('h1'), 'page-title');
+            if (!inRoom) {
+                nameVisible(document.querySelector('#hero-section .portrait img'), 'portrait');
+            } else {
+                const frame = study.portraitRect?.();
+                if (!frame) return;
+                // Cover the photo already painted into the canvas while its moving
+                // counterpart travels. Both layers follow the projected frame.
+                const {rect,clip} = frame;
+                const mat = document.createElement('div');
+                mat.className = 'study-photo-mat';
+                mat.style.cssText = `left:${rect.x}px;top:${rect.y}px;width:${rect.width}px;height:${rect.height}px;clip-path:polygon(${clip})`;
+                const target = mat.cloneNode();
+                target.className = 'study-photo-target';
+                stage.append(mat, target);
+                nameVisible(target, 'portrait');
+            }
+        }
+        function capture() {
+            measure();
+            for (const [element, name] of named) {
+                element.style.viewTransitionName = name;
+                if (name !== 'portrait' && name !== 'switcher') element.style.viewTransitionClass = 'moving-copy';
+            }
+        }
+        function clearCapture() {
+            for (const element of named.keys()) {
+                element.style.removeProperty('view-transition-name');
+                element.style.removeProperty('view-transition-class');
+            }
+            named.clear();
+            study?.stage.querySelectorAll('.study-photo-mat,.study-photo-target').forEach(el => el.remove());
+        }
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        let request = 0;
+        let active;
+        // Resizing invalidates the viewport used for the captured elements.
+        window.addEventListener('resize', event => {
+            if (event.isTrusted) active?.skipTransition();
+        });
+        async function switchView(mode) {
+            const token = ++request;
+            active?.skipTransition();
+            active = null;
+            clearCapture();
+            delete root.dataset.reflow;
+            picker.removeAttribute('aria-busy');
+            if (study?.stage.inert) {
+                study.close();
+                study = null;
+            }
+            if (mode === root.dataset.view) return;
+            if (reduced.matches || !document.startViewTransition) {
+                apply(mode);
+                return;
+            }
+            if (mode === 'immersive') {
+                picker.setAttribute('aria-busy', 'true');
+                const room = openStudy(true);
+                // Don't block reading or navigation on a slow module download.
+                await Promise.race([room.ready, new Promise(resolve => setTimeout(resolve, 1600))]);
+                if (token !== request) return;
+                picker.removeAttribute('aria-busy');
+            }
+            const position = readingPosition();
+            root.dataset.reflow = mode === 'immersive' ? 'enter' : study ? 'leave' : 'layout';
+            capture();
+            active = document.startViewTransition(() => {
+                if (token !== request) return;
+                clearCapture();
+                apply(mode, false, position);
+                capture();
+            });
+            try {
+                await active.finished;
+            } catch (error) {
+                if (!['TimeoutError', 'AbortError'].includes(error.name)) throw error;
+                if (token === request && root.dataset.view !== mode) apply(mode, false, position);
+            } finally {
+                if (token === request) {
+                    clearCapture();
+                    delete root.dataset.reflow;
+                    active = null;
+                }
+            }
+        }
         for (const option of options) {
             option.addEventListener('click', () => {
                 const mode = option.dataset.mode;
@@ -140,7 +282,7 @@
                     url.searchParams.delete('view');
                     history.replaceState(history.state, '', url);
                 }
-                if (mode !== root.dataset.view) apply(mode);
+                switchView(mode);
             });
         }
         window.addEventListener('pageshow', event => {

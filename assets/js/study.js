@@ -228,7 +228,7 @@ function buildRoom(scene, base, refresh) {
     const portrait=new T.TextureLoader().load(new URL('assets/images/profile.jpg',base).href,refresh);
     portrait.colorSpace=T.SRGBColorSpace;
     portrait.repeat.x=.78; portrait.offset.x=.11;
-    face(photo,0,0,.119,1.09,1.4,portrait);
+    const portraitPlane=face(photo,0,0,.119,1.09,1.4,portrait);
 
     // A stack of cloth-bound books, coffee and a potted plant.
     function stack(x,z,count) {
@@ -345,7 +345,7 @@ function buildRoom(scene, base, refresh) {
         art.sketch(draw);
         chalk.material.emissive.setRGB(.043*weights.teaching,.066*weights.teaching,.05*weights.teaching);
     }
-    return { animate, showPage:art.showPage, dispose:()=>key.shadow.dispose() };
+    return { animate, portraitPlane, showPage:art.showPage, dispose:()=>key.shadow.dispose() };
 }
 
 export function showStudy({stage,section,base,signal,content}) {
@@ -478,12 +478,16 @@ export function showStudy({stage,section,base,signal,content}) {
         if(mobile< -1) mobile=1;
         wake();
     }));
-    const start=performance.now();
+    // Keep the frame stationary while the homepage portrait travels into it.
+    const enteringHome=home && stage.hasAttribute('data-preparing');
+    const start=performance.now() - (enteringHome ? 1350 : 0);
     function resize(){
         width=stage.clientWidth; height=stage.clientHeight;
         if(!width||!height) return;
         compact=width/height<1.17;
         camera.aspect=width/height;
+        // In portrait orientation the frame is outside the central desk view.
+        if (!last && enteringHome && camera.aspect<.96) mobile=1;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5,Math.sqrt(2600000/(width*height))));
         renderer.setSize(width,height,false);
         updateButtons(); wake();
@@ -620,4 +624,18 @@ export function showStudy({stage,section,base,signal,content}) {
         renderer.forceContextLoss();
     });
     resize();
+
+    // Project the four corners only when switching, including any pan or camera tilt.
+    return function portraitRect() {
+        if (!home || !last) return null;
+        const corners=[[-.5,.5],[.5,.5],[.5,-.5],[-.5,-.5]].map(([x,y])=>{
+            const point=new T.Vector3(x,y,0).applyMatrix4(room.portraitPlane.matrixWorld).project(camera);
+            return new T.Vector2((1+point.x)*width/2,(1-point.y)*height/2);
+        });
+        const bounds=new T.Box2().setFromPoints(corners);
+        if (bounds.min.x<0 || bounds.max.x>width) return null;
+        const rect=new DOMRect(bounds.min.x,bounds.min.y,bounds.max.x-bounds.min.x,bounds.max.y-bounds.min.y);
+        const clip=corners.map(p=>`${p.x-rect.x}px ${p.y-rect.y}px`).join(',');
+        return {rect,clip};
+    };
 }
