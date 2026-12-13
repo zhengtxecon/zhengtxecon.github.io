@@ -7,7 +7,7 @@
     <title>Curriculum Vitae · Tianxiang Zheng</title>
 
     <!-- Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@1,60,400&display=swap" />
 
     <!-- Iconify -->
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
@@ -15,102 +15,14 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'forest': {
-                            50: '#eff6ff', 100: '#dbeafe', 300: '#93c5fd', 400: '#60a5fa',
-                            500: '#3b82f6', 800: '#1d4ed8', 900: '#1e40af', 950: '#0b1f3a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .font-dm-sans { font-family: 'DM Sans', sans-serif; }
-        .reveal { opacity: 0; transform: translateY(30px) scale(0.98); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); filter: blur(10px); }
-        .reveal.active { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
-        /* Custom scrollbar – hidden by default, visible on hover */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
-        body:hover::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); }
-        body:hover::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.55); }
-        html { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-        body:hover { scrollbar-color: rgba(148,163,184,0.35) transparent; }
-        @media (hover: none) {
-            ::-webkit-scrollbar { display: none; }
-            html { scrollbar-width: none; }
-        }
-
-        /* Grid Background (match homepage) */
-        .hero-grid {
-            background-image:
-                linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
-                linear-gradient(rgba(37, 99, 235, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(37, 99, 235, 0.025) 1px, transparent 1px);
-            background-size: 50px 50px, 50px 50px, 250px 250px, 250px 250px;
-            mask-image: radial-gradient(circle at 50% 0%, black, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at 50% 0%, black, transparent 80%);
-        }
-
-        /* Nav scroll (match homepage) */
-        #main-nav {
-            transition: background-color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
-        }
-        #main-nav.nav-scrolled {
-            background-color: rgba(11, 31, 58, 0.75);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        #main-nav.nav-scrolled .nav-brand { color: rgba(255,255,255,0.95) !important; }
-        #main-nav.nav-scrolled .nav-link { color: rgba(226,232,240,0.78) !important; }
-        #main-nav.nav-scrolled .nav-link:hover { color: rgba(255,255,255,0.98) !important; }
-        #main-nav.nav-scrolled .nav-link.is-active { color: rgba(255,255,255,0.98) !important; }
-        #main-nav.nav-scrolled .nav-btn {
-            color: rgba(255,255,255,0.95) !important;
-            border-color: rgba(226,232,240,0.25) !important;
-            background-color: rgba(255,255,255,0.08) !important;
-        }
-        #main-nav.nav-scrolled .nav-btn:hover {
-            background-color: rgba(255,255,255,0.14) !important;
-            border-color: rgba(147,197,253,0.55) !important;
-        }
-        #main-nav.nav-scrolled #mobile-menu-btn { color: rgba(255,255,255,0.9) !important; }
-        #main-nav.nav-scrolled #mobile-menu {
-            background-color: rgba(11, 31, 58, 0.92) !important;
-            border-color: rgba(255,255,255,0.08) !important;
-        }
-        #main-nav.nav-scrolled #mobile-menu a { color: rgba(226,232,240,0.85) !important; }
-        #main-nav.nav-scrolled #mobile-menu a:hover { color: rgba(255,255,255,1) !important; }
-
-        /* Timeline line */
-        .timeline-line { position: relative; }
-        .timeline-line::before {
-            content: '';
-            position: absolute;
-            left: 7px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(to bottom, #3b82f6, #93c5fd, transparent);
-        }
-    </style>
+    <script src="assets/js/content-theme.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/content-shell.css">
+    <link rel="stylesheet" href="assets/css/cv.css?v=20261213-5">
+    <script src="assets/js/cv.js?v=20261213-3" defer></script>
 </head>
 
-<body class="bg-forest-50 text-slate-800 antialiased selection:bg-blue-600/30 selection:text-white overflow-x-hidden relative">
+<body class="content-page bg-forest-50 text-slate-800 antialiased selection:bg-blue-600/30 selection:text-white overflow-x-hidden relative">
 
 <!-- Background (match homepage) -->
 <div class="fixed inset-0 w-full h-full -z-10 pointer-events-none overflow-hidden">
@@ -123,7 +35,7 @@
 <!-- Nav (match homepage) -->
 <nav id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-150">
     <div class="relative">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between relative">
+        <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between relative">
             <!-- Brand -->
             <a href="index.html" class="flex items-center gap-3">
                 <span class="nav-brand text-sm font-semibold tracking-tight text-slate-900 transition-colors duration-300">Tianxiang Zheng</span>
@@ -133,7 +45,7 @@
             <div class="hidden md:flex items-center gap-5 lg:gap-12 text-xs font-semibold tracking-[0.2em] text-slate-700 uppercase">
                 <a href="research.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">Research</a>
                 <a href="teaching.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">Teaching</a>
-                <a href="cv.html" class="nav-link is-active text-slate-900 transition-colors duration-300">CV</a>
+                <a href="cv.html" aria-current="page" class="nav-link is-active text-slate-900 transition-colors duration-300">CV</a>
                 <a href="blog.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">News</a>
             </div>
 
@@ -142,7 +54,7 @@
                 <button onclick="window.location.href='contact.html'" class="nav-btn hidden md:inline-flex px-5 py-2 text-xs font-semibold tracking-[0.2em] uppercase text-slate-900 border border-slate-300/70 rounded-full bg-white/40 hover:bg-white/60 transition-colors duration-300">
                     Contact
                 </button>
-                <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-700 hover:text-slate-900 transition-colors" aria-label="Toggle menu">
+                <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-700 hover:text-slate-900 transition-colors" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
                     <iconify-icon icon="lucide:menu" width="20" id="menu-icon-open"></iconify-icon>
                     <iconify-icon icon="lucide:x" width="20" id="menu-icon-close" class="hidden"></iconify-icon>
                 </button>
@@ -153,542 +65,389 @@
         <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
             <a href="research.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Research</a>
             <a href="teaching.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Teaching</a>
-            <a href="cv.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">CV</a>
+            <a href="cv.html" aria-current="page" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">CV</a>
             <a href="blog.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">News</a>
             <a href="contact.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Contact</a>
         </div>
     </div>
 </nav>
 
-<!-- Page Header -->
-<section class="pt-32 pb-16 relative">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal flex flex-col lg:flex-row gap-12 items-start">
-            <!-- Header Copy -->
-            <div class="flex-1">
-                <h1 class="font-dm-sans text-5xl md:text-6xl font-light tracking-tight mb-6">
-                    <span class="bg-gradient-to-r from-slate-900 via-blue-900 to-blue-700 bg-clip-text text-transparent">Curriculum</span><br>
-                    <span class="bg-gradient-to-r from-blue-700 via-blue-500 to-blue-400 bg-clip-text text-transparent">Vitae</span>
-                </h1>
-                <p class="text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
-                    PhD candidate in Economics at UCL working in labour economics, economics of technology, and applied microeconomics.
-                </p>
-
-                <!-- Meta chips -->
-                <div class="flex flex-wrap gap-4 mb-8">
-                    <div class="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-md rounded-full border border-slate-200/60 text-sm text-slate-700">
-                        <iconify-icon icon="lucide:building-2" width="16" class="text-blue-500"></iconify-icon>
-                        <span class="font-medium">PhD Candidate</span>
-                        <span class="text-slate-400">·</span>
-                        <span>UCL Economics</span>
-                    </div>
-                    <div class="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-md rounded-full border border-slate-200/60 text-sm text-slate-700">
-                        <iconify-icon icon="lucide:map-pin" width="16" class="text-blue-500"></iconify-icon>
-                        <span>London, United Kingdom</span>
-                    </div>
-                    <div class="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-md rounded-full border border-slate-200/60 text-sm text-slate-700">
-                        <iconify-icon icon="lucide:mail" width="16" class="text-blue-500"></iconify-icon>
-                        <span>tianxiang.zheng.22@ucl.ac.uk</span>
-                    </div>
-                </div>
-
-                <!-- Action buttons -->
-                <div class="flex flex-wrap gap-4">
-                    <a href="assets/files/Tianxiang_Zheng_CV.pdf" download class="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-full overflow-hidden transition-all hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] hover:scale-[1.02]">
-                        <div class="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent"></div>
-                        <span class="relative z-10 text-sm font-semibold flex items-center gap-2">
-                            <iconify-icon icon="lucide:download" width="16"></iconify-icon>
-                            Download CV
-                        </span>
-                    </a>
-                    <a href="research.html" class="group relative px-8 py-4 bg-white/50 backdrop-blur-md text-slate-700 rounded-full border border-slate-400/30 overflow-hidden transition-all hover:border-blue-300/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] hover:text-slate-900">
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-100/40 to-transparent opacity-50"></div>
-                        <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-50 group-hover:opacity-100 group-hover:h-[2px] blur-[1px] transition-all duration-500"></div>
-                        <span class="relative z-10 text-sm font-medium flex items-center gap-2">
-                            <iconify-icon icon="lucide:book-open" width="16"></iconify-icon>
-                            Research Portfolio
-                        </span>
-                    </a>
-                </div>
+<main class="cv-main">
+    <header class="cv-hero shell">
+        <div class="cv-title">
+            <h1>Curriculum Vitae</h1>
+            <div class="cv-actions">
+                <a class="download" href="assets/files/Tianxiang_Zheng_CV.pdf" download>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                    Download CV <span>PDF</span>
+                </a>
+                <a href="research.html">Research <span aria-hidden="true">↗</span></a>
             </div>
+        </div>
+        <nav class="volumes" aria-label="Education by degree">
+            <svg viewBox="0 0 620 270" role="group" aria-label="Four volumes of academic history">
+                <defs>
+                    <linearGradient id="binding" x2="0" y2="1">
+                        <stop stop-color="#0b2145" stop-opacity=".42"/>
+                        <stop offset=".13" stop-color="white" stop-opacity=".18"/>
+                        <stop offset=".38" stop-color="white" stop-opacity=".03"/>
+                        <stop offset=".77" stop-color="#152e56" stop-opacity=".04"/>
+                        <stop offset="1" stop-color="#081d39" stop-opacity=".44"/>
+                    </linearGradient>
+                    <pattern id="paper-edge" width="9" height="7" patternUnits="userSpaceOnUse" patternTransform="skewY(-16)">
+                        <path d="M0 0H9M0 3H9m-6 2h5" stroke="#406293" stroke-width=".7" opacity=".78"/>
+                    </pattern>
+                    <pattern id="cloth" width="4" height="4" patternUnits="userSpaceOnUse">
+                        <path d="M-1 1l2-2M0 4l4-4M3 5l2-2" stroke="currentColor" stroke-width=".55"/>
+                    </pattern>
+                    <g id="volume">
+                        <!-- Boards, page edges and rounded spine -->
+                        <path d="M1 0 78-22H537L460 0Z" fill="var(--cloth)"/>
+                        <path d="M14-2 80-20H522L458-2Z" fill="url(#cloth)" opacity=".36"/>
+                        <path d="M457 0 537-22v4L464 4l-2 37 75-22v4l-77 23Z" fill="var(--cloth)"/>
+                        <path d="M457 4 531-17q-5 17 0 37l-74 22Z" fill="#d7e4f0"/>
+                        <path d="M457 4 531-17q-5 17 0 37l-74 22Z" fill="url(#paper-edge)"/>
+                        <path d="M0 0H460Q453 23 460 46H0C-14 46-14 0 0 0Z" fill="var(--cloth)"/>
+                        <path d="M0 0H460Q453 23 460 46H0C-14 46-14 0 0 0Z" fill="url(#binding)"/>
+                        <g stroke="currentColor" fill="none" opacity=".85">
+                            <path d="M2 4H455M2 42H455M12 1Q3 24 12 45m5-44q-9 23 0 44M436 1q-6 22 0 44m5-44q-6 23 0 44"/>
+                            <path d="M94 5q-6 18 0 36m4-36q-6 18 0 36M329 5q-5 18 0 36m4-36q-5 18 0 36" stroke-width=".85"/>
+                            <path d="M3 16l4 7-4 7-4-7ZM446 16l4 7-4 7-4-7Z" fill="currentColor"/>
+                            <path d="M24 8H82M24 38H82m321-30H345m58 30H345" opacity=".45" stroke-width=".7"/>
+                        </g>
+                    </g>
+                </defs>
+                <g class="shelf" fill="none">
+                    <path d="M13 254H597M24 258H518m14 0h36M60 262h81m17 0h308m-264 4h175"/>
+                    <path d="M473 253l110-26h-69l-63 24Z" fill="#375780" opacity=".3"/>
+                </g>
+                <a href="#degree-bsc" aria-label="BSc, University of Nottingham Ningbo, 2016 – 2020" class="book mist">
+                    <g transform="translate(55 207)">
+                        <use href="#volume"/>
+                        <text x="53" y="30" class="degree">BSc</text>
+                        <text x="211" y="29" class="school">UNNC</text>
+                        <text x="211" y="29" class="abbreviation">UNNC</text>
+                        <text x="382" y="28" class="years">2016 – 2020</text>
+                        <text x="382" y="30" class="short-years">2016–20</text>
+                    </g>
+                </a>
+                <a href="#degree-msc" aria-label="MSc, London School of Economics, 2020 – 2022" class="book blue">
+                    <g transform="translate(39 161)">
+                        <use href="#volume"/>
+                        <text x="53" y="30" class="degree">MSc</text>
+                        <text x="211" y="29" class="school">London School of Economics</text>
+                        <text x="211" y="29" class="abbreviation">LSE</text>
+                        <text x="382" y="28" class="years">2020 – 2022</text>
+                        <text x="382" y="30" class="short-years">2020–22</text>
+                    </g>
+                </a>
+                <a href="#degree-mres" aria-label="MRes, University College London, 2022 – 2023" class="book mist">
+                    <g transform="translate(66 115)">
+                        <use href="#volume"/>
+                        <text x="53" y="30" class="degree">MRes</text>
+                        <text x="211" y="29" class="school">University College London</text>
+                        <text x="211" y="29" class="abbreviation">UCL</text>
+                        <text x="382" y="28" class="years">2022 – 2023</text>
+                        <text x="382" y="30" class="short-years">2022–23</text>
+                    </g>
+                </a>
+                <a href="#degree-phd" aria-label="PhD, University College London, 2023 – Present" class="book navy">
+                    <g transform="translate(50 69)">
+                        <use href="#volume"/>
+                        <text x="53" y="30" class="degree">PhD</text>
+                        <text x="211" y="29" class="school">University College London</text>
+                        <text x="211" y="29" class="abbreviation">UCL</text>
+                        <text x="382" y="28" class="years">2023 – Present</text>
+                        <text x="382" y="30" class="short-years">2023–now</text>
+                    </g>
+                </a>
+            </svg>
+        </nav>
+    </header>
 
-            <!-- Profile Sidebar Card -->
-            <aside class="reveal delay-200 w-full lg:w-80 flex-shrink-0">
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 overflow-hidden">
-                    <div class="p-6 flex flex-col items-center">
-                        <img src="assets/images/profile.jpg" alt="Portrait of Tianxiang Zheng" class="w-36 h-36 rounded-full object-cover border-4 border-white shadow-lg mb-4">
-                        <h3 class="font-dm-sans text-lg font-bold text-slate-900 mb-1">Tianxiang Zheng</h3>
-                        <p class="text-sm text-slate-500 mb-4">PhD Candidate in Economics</p>
-                    </div>
-                    <div class="border-t border-slate-200/60 px-6 py-4 space-y-2">
-                        <a href="https://scholar.google.com/citations?user=yMayrcEAAAAJ" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 transition-colors py-1">
-                            <iconify-icon icon="lucide:graduation-cap" width="16" class="text-blue-500"></iconify-icon>
-                            Google Scholar
-                        </a>
-                        <a href="https://github.com/zhengtxecon" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 transition-colors py-1">
-                            <iconify-icon icon="lucide:github" width="16" class="text-blue-500"></iconify-icon>
-                            GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/tianxiang-marx-zheng-187ab0131/" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 transition-colors py-1">
-                            <iconify-icon icon="lucide:linkedin" width="16" class="text-blue-500"></iconify-icon>
-                            LinkedIn
-                        </a>
-                        <a href="https://profiles.ucl.ac.uk/90065-tianxiang-zheng" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 transition-colors py-1">
-                            <iconify-icon icon="lucide:user" width="16" class="text-blue-500"></iconify-icon>
-                            UCL Profile
-                        </a>
-                        <a href="https://orcid.org/0009-0004-1399-1146" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 transition-colors py-1">
-                            <iconify-icon icon="lucide:fingerprint" width="16" class="text-blue-500"></iconify-icon>
-                            ORCID
-                        </a>
-                        <a href="https://www.researchgate.net/profile/Tianxiang-Zheng-5" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 transition-colors py-1">
-                            <iconify-icon icon="lucide:flask-conical" width="16" class="text-blue-500"></iconify-icon>
-                            ResearchGate
-                        </a>
-                    </div>
+    <div class="cv-sheet shell surface">
+        <aside class="cv-side" aria-label="Profile and CV navigation">
+            <div class="profile">
+                <img src="assets/images/profile.jpg" alt="Portrait of Tianxiang Zheng" width="92" height="92">
+                <div>
+                    <p class="name">Tianxiang Zheng</p>
+                    <p>PhD Candidate in Economics</p>
+                    <p>University College London</p>
+                    <p class="location">London, United Kingdom <time></time></p>
                 </div>
-            </aside>
+                <a class="email" href="mailto:tianxiang.zheng.22@ucl.ac.uk">tianxiang.zheng.22@ucl.ac.uk</a>
+            </div>
+            <div class="profiles">
+                <a href="https://scholar.google.com/citations?user=yMayrcEAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+                <a href="https://profiles.ucl.ac.uk/90065-tianxiang-zheng" target="_blank" rel="noopener">UCL Profile</a>
+                <a href="https://orcid.org/0009-0004-1399-1146" target="_blank" rel="noopener">ORCID</a>
+                <a href="https://www.researchgate.net/profile/Tianxiang-Zheng-5" target="_blank" rel="noopener">ResearchGate</a>
+                <a href="https://github.com/zhengtxecon" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/tianxiang-marx-zheng-187ab0131/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <nav class="cv-index" aria-label="CV sections">
+                <div class="index-links">
+                    <a href="#fields">Research Fields</a>
+                    <a href="#education">Education</a>
+                    <a href="#research-experience">Research Experience</a>
+                    <a href="#conferences">Conferences &amp; Seminars</a>
+                    <a href="#teaching">Teaching Experience</a>
+                    <a href="#awards">Awards &amp; Scholarships</a>
+                    <a href="#skills">Skills</a>
+                </div>
+                <a class="index-download" href="assets/files/Tianxiang_Zheng_CV.pdf" download aria-label="Download CV PDF">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                    PDF
+                </a>
+            </nav>
+        </aside>
+
+        <div class="cv-sections">
+            <section id="fields" aria-labelledby="fields-heading">
+                <h2 id="fields-heading">Research Fields</h2>
+                <dl class="fields">
+                    <div><dt>Primary</dt><dd>Labour Economics, Economics of Technology, Applied Microeconomics</dd></div>
+                    <div><dt>Secondary</dt><dd>Firm Dynamics, Behavioural Economics, Unstructured Data</dd></div>
+                </dl>
+                <details class="summary">
+                    <summary>Professional summary</summary>
+                    <p>I am a 5th-year PhD candidate in Economics at UCL. My primary research fields are labour economics, economics of technology, and applied microeconomics, with secondary interests in firm dynamics, behavioural economics, and unstructured data. Current projects study housing bargaining, AI and data use, firm digital transformation, gig and platform economies, and flexible working and child outcomes.</p>
+                    <p>Beyond research, I teach and support reproducible empirical workflows across economics projects, with a practical focus on careful data work, transparent code, and clear research communication.</p>
+                    <h3>Research Practice</h3>
+                    <p>Builds reproducible empirical workflows with version control, transparent data pipelines, and publication-ready research documentation.</p>
+                </details>
+            </section>
+
+            <section id="education" aria-labelledby="education-heading">
+                <h2 id="education-heading">Education</h2>
+                <ol class="timeline">
+                    <li class="entry" id="degree-phd">
+                        <span class="period">2023 – Present</span>
+                        <div>
+                            <h3>PhD in Economics</h3>
+                            <p>University College London (UCL), London, UK</p>
+                            <p>Supervisors: <a href="https://sites.google.com/view/gabriel-ulyssea/home" target="_blank" rel="noopener">Prof. Gabriel Ulyssea</a>, <a href="https://sekhansen.github.io/" target="_blank" rel="noopener">Prof. Stephen Hansen</a></p>
+                        </div>
+                    </li>
+                    <li class="entry" id="degree-mres">
+                        <span class="period">2022 – 2023</span>
+                        <div>
+                            <h3>MRes in Economics</h3>
+                            <p>University College London (UCL), London, UK</p>
+                            <p>Supervisor: <a href="https://sites.google.com/view/alan-olivi/home" target="_blank" rel="noopener">Prof. Alan Olivi</a></p>
+                            <p><em>Dissertation:</em> Automation, Offshoring, and the Prospects for Inclusive Growth in Emerging Economies</p>
+                        </div>
+                    </li>
+                    <li class="entry" id="degree-msc">
+                        <span class="period">2020 – 2022</span>
+                        <div>
+                            <h3>MSc in Economics (2-year programme)</h3>
+                            <p>London School of Economics (LSE), London, UK</p>
+                            <p>Supervisor: <a href="https://www.lse.ac.uk/economics/people/faculty/frank-cowell" target="_blank" rel="noopener">Prof. Frank Cowell</a></p>
+                            <p><em>Dissertation:</em> A World without Jobs? The Joint Effect of Automation and Aging</p>
+                        </div>
+                    </li>
+                    <li class="entry" id="degree-bsc">
+                        <span class="period">2016 – 2020</span>
+                        <div>
+                            <h3>BSc (Hons) in International Economics &amp; Trade with First Class Honours</h3>
+                            <p>University of Nottingham Ningbo, China</p>
+                            <p>Supervisor: <a href="https://person.zju.edu.cn/en/Minghai_Zhou" target="_blank" rel="noopener">Prof. Minghai Zhou</a></p>
+                            <p><em>Dissertation:</em> Artificial Intelligence, Population Aging and Labour Market Outcomes across Income Groups</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="research-experience" aria-labelledby="research-experience-heading">
+                <h2 id="research-experience-heading">Research Experience</h2>
+                <ol class="timeline">
+                    <li class="entry">
+                        <span class="period">2025 – Present</span>
+                        <div>
+                            <h3>Research Assistant</h3>
+                            <p>University of Cambridge, Department of Economics</p>
+                            <p>Research assistant to Prof. Vasco M. Carvalho and Prof. Lukas Freund.</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2021 – 2022</span>
+                        <div>
+                            <h3>Research Assistant / Coauthor</h3>
+                            <p>The University of North Carolina at Chapel Hill, Kenan-Flagler Business School</p>
+                            <p>Research assistant and coauthor with Prof. Franklin Qian, Prof. Ye Zhang, and Prof. Haaris Mateen.</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2021 – 2022</span>
+                        <div>
+                            <h3>Research Assistant</h3>
+                            <p>London School of Economics, STICERD</p>
+                            <p>Research assistant to Prof. Frank Cowell.</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2018 – 2020</span>
+                        <div>
+                            <h3>Research Assistant / Coauthor</h3>
+                            <p>University of Nottingham Ningbo China, Department of Economics</p>
+                            <p>Research assistant and coauthor with Prof. Minghai Zhou.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="conferences" aria-labelledby="conferences-heading">
+                <h2 id="conferences-heading">Conferences &amp; Seminars</h2>
+                <p class="note">* Presented by co-authors</p>
+                <dl class="talks">
+                    <div><dt>2026</dt><dd>UNSW Corporate Finance Workshop; 22nd International Behavioural Finance Conference, Chicago*; Erasmus School of Economics*; DE/DF Research Retreat, Stockholm School of Economics*; Good Jobs Economics Workshop, UCL</dd></div>
+                    <div><dt>2025</dt><dd>AFA PhD Poster Session, San Francisco; Economics PhD Seminar, UCL</dd></div>
+                    <div><dt>2024</dt><dd>Finance Brown Bag Seminar, Stockholm School of Economics*; Applied Micro Reading Group, UCL; AREUEA-ASSA Annual Conference*; India Management Research Conference*; Annual Meeting of the Academy of Behavioral Finance &amp; Economics*</dd></div>
+                    <div><dt>2023</dt><dd>Applied Micro Reading Group, UCL; Economics PhD Seminar, UCL; University of Colorado Boulder (Leeds)*; Finance Seminar, Duke (Fuqua)*; Yale Junior Finance Conference, Yale University*; The Experimental Design Workshop, Incite, Columbia University*; University of Houston (Bauer)*</dd></div>
+                    <div><dt>2022</dt><dd>Federal Reserve Bank of Atlanta*</dd></div>
+                    <div><dt>2021</dt><dd>China Labor Economists Forum, the 17th Quarterly Conference, Zhejiang University</dd></div>
+                </dl>
+            </section>
+
+            <section id="teaching" aria-labelledby="teaching-heading">
+                <h2 id="teaching-heading">Teaching Experience</h2>
+                <ol class="timeline">
+                    <li class="entry">
+                        <span class="period">2026 – 2027</span>
+                        <div>
+                            <h3>Lead Teaching Assistant</h3>
+                            <p>University College London, Department of Economics</p>
+                            <ul class="courses">
+                                <li><b>ECON0002</b> Economics</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2025 – 2026</span>
+                        <div>
+                            <h3>Teaching Assistant</h3>
+                            <p>University College London, Department of Economics</p>
+                            <ul class="courses">
+                                <li><b>ECON0002</b> Economics</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2024 – 2025</span>
+                        <div>
+                            <h3>Teaching Assistant</h3>
+                            <p>University College London, Department of Economics</p>
+                            <ul class="courses">
+                                <li><b>ECON0042</b> Independent Research Project (Final Year) · Instructor: Ramin Nassehi</li>
+                                <li><b>ECON0012</b> Advanced Economic Skills Lab (Final Year) · Instructor: Ramin Nassehi</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2023 – 2024</span>
+                        <div>
+                            <h3>Teaching Assistant</h3>
+                            <p>University College London, Department of Economics</p>
+                            <ul class="courses">
+                                <li><b>ECON0001</b> Economics of Financial Markets (Final Year) · Instructor: <a href="https://www.ucl.ac.uk/economics/people/teaching-staff/paolo-zeppini" target="_blank" rel="noopener">Prof. Paolo Zeppini</a></li>
+                                <li><b>ECON0063</b> Topics in Money and Finance (Masters) · Instructor: <a href="https://www.ucl.ac.uk/economics/people/academic-staff/ming-yang" target="_blank" rel="noopener">Prof. Ming Yang</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2021 – 2022</span>
+                        <div>
+                            <h3>Teaching Assistant (Note Transcription)</h3>
+                            <p>London School of Economics, Department of Economics</p>
+                            <ul class="courses">
+                                <li><b>EC402</b> Econometrics (Masters) · Instructor: <a href="https://www.lse.ac.uk/economics/people/faculty/vassilis-hajivassiliou" target="_blank" rel="noopener">Prof. Vassilis Hajivassiliou</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="awards" aria-labelledby="awards-heading">
+                <h2 id="awards-heading">Awards &amp; Scholarships</h2>
+                <ol class="timeline">
+                    <li class="entry">
+                        <span class="period">2024</span>
+                        <div>
+                            <h3>Best MSc optional modules TA</h3>
+                            <p>UCL</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2023 – Present</span>
+                        <div>
+                            <h3>Departmental Studentship</h3>
+                            <p>UCL</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2021</span>
+                        <div>
+                            <h3>Excellence in Macroeconomics Award for Outstanding Knowledge Sharing</h3>
+                            <p>LSE</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2020</span>
+                        <div>
+                            <h3>Excellence in Macroeconomics Award for Outstanding Knowledge Sharing</h3>
+                            <p>LSE</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2020</span>
+                        <div>
+                            <h3>Nottingham Advantage Award</h3>
+                            <p>University of Nottingham Ningbo, China</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2020</span>
+                        <div>
+                            <h3>Provincial Scholarship</h3>
+                            <p>Zhejiang Province, China</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2019</span>
+                        <div>
+                            <h3>Dean's Scholarship</h3>
+                            <p>University of Nottingham Ningbo, China</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2018</span>
+                        <div>
+                            <h3>Head's Scholarship</h3>
+                            <p>University of Nottingham Ningbo, China</p>
+                        </div>
+                    </li>
+                    <li class="entry">
+                        <span class="period">2017</span>
+                        <div>
+                            <h3>Provost's Scholarship</h3>
+                            <p>University of Nottingham Ningbo, China</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="skills" aria-labelledby="skills-heading">
+                <h2 id="skills-heading">Skills</h2>
+                <dl class="skills">
+                    <div><dt>Technical</dt><dd>Python, R, SQL, Stata, Git, LaTeX</dd></div>
+                    <div><dt>Economics &amp; Analytics</dt><dd>Applied microeconometrics, causal inference, machine learning, text analysis, survey design, data visualisation</dd></div>
+                    <div><dt>Languages</dt><dd>English (fluent), Mandarin (native)</dd></div>
+                </dl>
+            </section>
         </div>
     </div>
-</section>
-
-<!-- Professional Summary -->
-<section class="py-16 relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-8 md:p-12">
-            <div class="flex items-center gap-3 mb-6">
-                <div class="w-8 h-[2px] bg-gradient-to-r from-blue-500 to-blue-300"></div>
-                <span class="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600">Professional Summary</span>
-            </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div>
-                    <p class="text-slate-700 leading-relaxed mb-4">
-                        I am a 5th-year PhD candidate in Economics at UCL. My primary research fields are labour economics, economics of technology, and applied microeconomics, with secondary interests in firm dynamics, behavioural economics, and unstructured data. Current projects study housing bargaining, AI and data use, firm digital transformation, gig and platform economies, and flexible working and child outcomes.
-                    </p>
-                    <p class="text-slate-700 leading-relaxed">
-                        Beyond research, I teach and support reproducible empirical workflows across economics projects, with a practical focus on careful data work, transparent code, and clear research communication.
-                    </p>
-                </div>
-                <div class="space-y-6">
-                    <div class="bg-white/50 backdrop-blur-md rounded-xl border border-slate-200/40 p-5">
-                        <h3 class="flex items-center gap-2 text-sm font-semibold text-slate-900 mb-3">
-                            <iconify-icon icon="lucide:cpu" width="16" class="text-blue-500"></iconify-icon>
-                            Research Fields
-                        </h3>
-                        <ul class="space-y-2 text-sm text-slate-600">
-                            <li><strong class="font-semibold text-slate-900">Primary:</strong> Labour Economics, Economics of Technology, Applied Microeconomics</li>
-                            <li><strong class="font-semibold text-slate-900">Secondary:</strong> Firm Dynamics, Behavioural Economics, Unstructured Data</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white/50 backdrop-blur-md rounded-xl border border-slate-200/40 p-5">
-                        <h3 class="flex items-center gap-2 text-sm font-semibold text-slate-900 mb-3">
-                            <iconify-icon icon="lucide:users" width="16" class="text-blue-500"></iconify-icon>
-                            Research Practice
-                        </h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">Builds reproducible empirical workflows with version control, transparent data pipelines, and publication-ready research documentation.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Profiles -->
-<section class="py-16 relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-10">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-[2px] bg-gradient-to-r from-blue-500 to-blue-300"></div>
-                <span class="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600">Profiles</span>
-            </div>
-            <h2 class="font-dm-sans text-3xl font-bold text-slate-900">Where to find my work</h2>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <a href="https://scholar.google.com/citations?user=yMayrcEAAAAJ" target="_blank" rel="noopener" class="reveal delay-100 group bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6 flex flex-col items-center gap-3 text-center hover:border-blue-300/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] transition-all">
-                <iconify-icon icon="lucide:graduation-cap" width="28" class="text-blue-500 group-hover:scale-110 transition-transform"></iconify-icon>
-                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900 transition-colors">Google Scholar</span>
-                <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-slate-400 group-hover:text-blue-500 transition-colors"></iconify-icon>
-            </a>
-            <a href="https://profiles.ucl.ac.uk/90065-tianxiang-zheng" target="_blank" rel="noopener" class="reveal delay-200 group bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6 flex flex-col items-center gap-3 text-center hover:border-blue-300/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] transition-all">
-                <iconify-icon icon="lucide:building-2" width="28" class="text-blue-500 group-hover:scale-110 transition-transform"></iconify-icon>
-                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900 transition-colors">UCL Profile</span>
-                <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-slate-400 group-hover:text-blue-500 transition-colors"></iconify-icon>
-            </a>
-            <a href="https://orcid.org/0009-0004-1399-1146" target="_blank" rel="noopener" class="reveal delay-200 group bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6 flex flex-col items-center gap-3 text-center hover:border-blue-300/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] transition-all">
-                <iconify-icon icon="lucide:fingerprint" width="28" class="text-blue-500 group-hover:scale-110 transition-transform"></iconify-icon>
-                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900 transition-colors">ORCID</span>
-                <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-slate-400 group-hover:text-blue-500 transition-colors"></iconify-icon>
-            </a>
-            <a href="https://www.researchgate.net/profile/Tianxiang-Zheng-5" target="_blank" rel="noopener" class="reveal delay-300 group bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6 flex flex-col items-center gap-3 text-center hover:border-blue-300/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] transition-all">
-                <iconify-icon icon="lucide:flask-conical" width="28" class="text-blue-500 group-hover:scale-110 transition-transform"></iconify-icon>
-                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900 transition-colors">ResearchGate</span>
-                <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-slate-400 group-hover:text-blue-500 transition-colors"></iconify-icon>
-            </a>
-            <a href="https://www.linkedin.com/in/tianxiang-marx-zheng-187ab0131/" target="_blank" rel="noopener" class="reveal delay-300 group bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6 flex flex-col items-center gap-3 text-center hover:border-blue-300/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] transition-all">
-                <iconify-icon icon="lucide:linkedin" width="28" class="text-blue-500 group-hover:scale-110 transition-transform"></iconify-icon>
-                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900 transition-colors">LinkedIn</span>
-                <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-slate-400 group-hover:text-blue-500 transition-colors"></iconify-icon>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Conferences and Seminars -->
-<section class="py-16 relative z-10" id="conferences">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-10">
-            <h2 class="font-dm-sans text-3xl font-bold text-slate-900 mb-3">Conferences &amp; Seminars</h2>
-            <p class="text-sm text-slate-600">* Presented by co-authors</p>
-        </div>
-        <div class="reveal bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6 md:p-8">
-            <dl class="space-y-6 text-sm text-slate-600">
-                <div><dt class="font-semibold text-blue-600 mb-2">2026</dt><dd class="leading-relaxed">UNSW Corporate Finance Workshop; 22nd International Behavioural Finance Conference, Chicago*; Erasmus School of Economics*; DE/DF Research Retreat, Stockholm School of Economics*; Good Jobs Economics Workshop, UCL</dd></div>
-                <div><dt class="font-semibold text-blue-600 mb-2">2025</dt><dd class="leading-relaxed">AFA PhD Poster Session, San Francisco; Economics PhD Seminar, UCL</dd></div>
-                <div><dt class="font-semibold text-blue-600 mb-2">2024</dt><dd class="leading-relaxed">Finance Brown Bag Seminar, Stockholm School of Economics*; Applied Micro Reading Group, UCL; AREUEA-ASSA Annual Conference*; India Management Research Conference*; Annual Meeting of the Academy of Behavioral Finance &amp; Economics*</dd></div>
-                <div><dt class="font-semibold text-blue-600 mb-2">2023</dt><dd class="leading-relaxed">Applied Micro Reading Group, UCL; Economics PhD Seminar, UCL; University of Colorado Boulder (Leeds)*; Finance Seminar, Duke (Fuqua)*; Yale Junior Finance Conference, Yale University*; The Experimental Design Workshop, Incite, Columbia University*; University of Houston (Bauer)*</dd></div>
-                <div><dt class="font-semibold text-blue-600 mb-2">2022</dt><dd class="leading-relaxed">Federal Reserve Bank of Atlanta*</dd></div>
-                <div><dt class="font-semibold text-blue-600 mb-2">2021</dt><dd class="leading-relaxed">China Labor Economists Forum, the 17th Quarterly Conference, Zhejiang University</dd></div>
-            </dl>
-        </div>
-    </div>
-</section>
-
-<!-- Education -->
-<section class="py-16 relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-10">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-[2px] bg-gradient-to-r from-blue-500 to-blue-300"></div>
-                <span class="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600">Education</span>
-            </div>
-            <h2 class="font-dm-sans text-3xl font-bold text-slate-900">Academic Formation</h2>
-        </div>
-
-        <div class="timeline-line pl-8 space-y-8">
-            <!-- PhD -->
-            <div class="reveal relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-500 border-4 border-forest-50 shadow-[0_0_10px_rgba(59,130,246,0.4)]"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2023 – Present</span>
-                    </div>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mb-1">PhD in Economics</h3>
-                    <p class="text-sm text-slate-500 mb-3">University College London (UCL), London, UK</p>
-                    <p class="text-sm text-slate-600">Supervisors: <a href="https://sites.google.com/view/gabriel-ulyssea/home" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Gabriel Ulyssea</a>, <a href="https://sekhansen.github.io/" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Stephen Hansen</a></p>
-                </div>
-            </div>
-
-            <!-- MRes -->
-            <div class="reveal delay-100 relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-400 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2022 – 2023</span>
-                    </div>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mb-1">MRes in Economics</h3>
-                    <p class="text-sm text-slate-500 mb-3">University College London (UCL), London, UK</p>
-                    <p class="text-sm text-slate-600 mb-1">Supervisor: <a href="https://sites.google.com/view/alan-olivi/home" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Alan Olivi</a></p>
-                    <p class="text-sm text-slate-600"><em class="text-slate-500">Dissertation:</em> Automation, Offshoring, and the Prospects for Inclusive Growth in Emerging Economies</p>
-                </div>
-            </div>
-
-            <!-- MSc -->
-            <div class="reveal delay-200 relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-300 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2020 – 2022</span>
-                    </div>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mb-1">MSc in Economics (2-year programme)</h3>
-                    <p class="text-sm text-slate-500 mb-3">London School of Economics (LSE), London, UK</p>
-                    <p class="text-sm text-slate-600 mb-1">Supervisor: <a href="https://www.lse.ac.uk/economics/people/faculty/frank-cowell" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Frank Cowell</a></p>
-                    <p class="text-sm text-slate-600"><em class="text-slate-500">Dissertation:</em> A World without Jobs? The Joint Effect of Automation and Aging</p>
-                </div>
-            </div>
-
-            <!-- BSc -->
-            <div class="reveal delay-300 relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-200 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2016 – 2020</span>
-                    </div>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mb-1">BSc (Hons) in International Economics &amp; Trade with First Class Honours</h3>
-                    <p class="text-sm text-slate-500 mb-3">University of Nottingham Ningbo, China</p>
-                    <p class="text-sm text-slate-600 mb-1">Supervisor: <a href="https://person.zju.edu.cn/en/Minghai_Zhou" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Minghai Zhou</a></p>
-                    <p class="text-sm text-slate-600"><em class="text-slate-500">Dissertation:</em> Artificial Intelligence, Population Aging and Labour Market Outcomes across Income Groups</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Research Experience -->
-<section class="py-16 relative z-10" id="research-experience">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-10">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-[2px] bg-gradient-to-r from-blue-500 to-blue-300"></div>
-                <span class="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600">Research Experience</span>
-            </div>
-            <h2 class="font-dm-sans text-3xl font-bold text-slate-900">Research Experience</h2>
-        </div>
-        <div class="timeline-line pl-8 space-y-8">
-            <div class="reveal relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-400 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2025 – Present</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Research Assistant</h3>
-                    <p class="text-sm text-slate-500 mb-3">University of Cambridge, Department of Economics</p>
-                    <p class="text-sm text-slate-600">Research assistant to Prof. Vasco M. Carvalho and Prof. Lukas Freund.</p>
-                </div>
-            </div>
-            <div class="reveal relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-400 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2021 – 2022</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Research Assistant / Coauthor</h3>
-                    <p class="text-sm text-slate-500 mb-3">The University of North Carolina at Chapel Hill, Kenan-Flagler Business School</p>
-                    <p class="text-sm text-slate-600">Research assistant and coauthor with Prof. Franklin Qian, Prof. Ye Zhang, and Prof. Haaris Mateen.</p>
-                </div>
-            </div>
-            <div class="reveal relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-400 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2021 – 2022</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Research Assistant</h3>
-                    <p class="text-sm text-slate-500 mb-3">London School of Economics, STICERD</p>
-                    <p class="text-sm text-slate-600">Research assistant to Prof. Frank Cowell.</p>
-                </div>
-            </div>
-            <div class="reveal relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-400 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2018 – 2020</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Research Assistant / Coauthor</h3>
-                    <p class="text-sm text-slate-500 mb-3">University of Nottingham Ningbo China, Department of Economics</p>
-                    <p class="text-sm text-slate-600">Research assistant and coauthor with Prof. Minghai Zhou.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Teaching Experience -->
-<section class="py-16 relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-10">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-[2px] bg-gradient-to-r from-blue-500 to-blue-300"></div>
-                <span class="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600">Teaching Experience</span>
-            </div>
-            <h2 class="font-dm-sans text-3xl font-bold text-slate-900">Courses &amp; Student Partnerships</h2>
-        </div>
-
-        <div class="timeline-line pl-8 space-y-8">
-            <div class="reveal relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-500 border-4 border-forest-50 shadow-[0_0_10px_rgba(59,130,246,0.4)]"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2026 – 2027</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Lead Teaching Assistant</h3>
-                    <p class="text-sm text-slate-500 mb-3">University College London, Department of Economics</p>
-                    <ul class="space-y-1 text-sm text-slate-600">
-                        <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>ECON0002 Economics</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="reveal relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-500 border-4 border-forest-50 shadow-[0_0_10px_rgba(59,130,246,0.4)]"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2025 – 2026</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Teaching Assistant</h3>
-                    <p class="text-sm text-slate-500 mb-3">University College London, Department of Economics</p>
-                    <ul class="space-y-1 text-sm text-slate-600">
-                        <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>ECON0002 Economics</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="reveal delay-100 relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-400 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2024 – 2025</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Teaching Assistant</h3>
-                    <p class="text-sm text-slate-500 mb-3">University College London, Department of Economics</p>
-                    <ul class="space-y-1 text-sm text-slate-600">
-                        <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>ECON0042 Independent Research Project (Final Year) — Instructor: Ramin Nassehi</li>
-                        <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>ECON0012 Advanced Economic Skills Lab (Final Year) — Instructor: Ramin Nassehi</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="reveal delay-200 relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-300 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2023 – 2024</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Teaching Assistant</h3>
-                    <p class="text-sm text-slate-500 mb-3">University College London, Department of Economics</p>
-                    <ul class="space-y-1 text-sm text-slate-600">
-                        <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>ECON0001 Economics of Financial Markets (Final Year) — Instructor: <a href="https://www.ucl.ac.uk/economics/people/teaching-staff/paolo-zeppini" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Paolo Zeppini</a></li>
-                        <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>ECON0063 Topics in Money and Finance (Masters) — Instructor: <a href="https://www.ucl.ac.uk/economics/people/academic-staff/ming-yang" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Ming Yang</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="reveal delay-200 relative">
-                <div class="absolute -left-8 top-2 w-4 h-4 rounded-full bg-blue-300 border-4 border-forest-50"></div>
-                <div class="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                    <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">2021 – 2022</span>
-                    <h3 class="font-dm-sans text-xl font-bold text-slate-900 mt-3 mb-1">Teaching Assistant (Note Transcription)</h3>
-                    <p class="text-sm text-slate-500 mb-3">London School of Economics, Department of Economics</p>
-                    <ul class="space-y-1 text-sm text-slate-600">
-                        <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>EC402 Econometrics (Masters) — Instructor: <a href="https://www.lse.ac.uk/economics/people/faculty/vassilis-hajivassiliou" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 underline decoration-blue-300/50 underline-offset-2">Prof. Vassilis Hajivassiliou</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Awards (dark section) -->
-<section class="py-24 relative z-10">
-    <div class="absolute inset-0 bg-forest-950/70 backdrop-blur-sm"></div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="reveal mb-10">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-[2px] bg-gradient-to-r from-blue-400 to-blue-300"></div>
-                <span class="text-xs font-semibold tracking-[0.25em] uppercase text-blue-400">Awards &amp; Scholarships</span>
-            </div>
-            <h2 class="font-dm-sans text-3xl font-bold text-white">Recognition for Teaching &amp; Research Excellence</h2>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-4">
-            <div class="reveal delay-100 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2024</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Best MSc optional modules TA</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">UCL</p>
-                </div>
-            </div>
-            <div class="reveal delay-200 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2023 – Present</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Departmental Studentship</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">UCL</p>
-                </div>
-            </div>
-            <div class="reveal delay-100 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2021</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Excellence in Macroeconomics Award for Outstanding Knowledge Sharing</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">LSE</p>
-                </div>
-            </div>
-            <div class="reveal delay-200 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2020</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Excellence in Macroeconomics Award for Outstanding Knowledge Sharing</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">LSE</p>
-                </div>
-            </div>
-            <div class="reveal delay-100 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2020</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Nottingham Advantage Award</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">University of Nottingham Ningbo, China</p>
-                </div>
-            </div>
-            <div class="reveal delay-200 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2020</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Provincial Scholarship</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Zhejiang Province, China</p>
-                </div>
-            </div>
-            <div class="reveal delay-100 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2019</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Dean's Scholarship</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">University of Nottingham Ningbo, China</p>
-                </div>
-            </div>
-            <div class="reveal delay-200 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2018</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Head's Scholarship</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">University of Nottingham Ningbo, China</p>
-                </div>
-            </div>
-            <div class="reveal delay-100 flex items-center gap-4 bg-white/[0.06] backdrop-blur-md rounded-xl border border-white/[0.08] p-5 hover:bg-white/[0.1] transition-all">
-                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full whitespace-nowrap">2017</span>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">Provost's Scholarship</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">University of Nottingham Ningbo, China</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Skills -->
-<section class="py-16 relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-10">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-[2px] bg-gradient-to-r from-blue-500 to-blue-300"></div>
-                <span class="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600">Skills</span>
-            </div>
-            <h2 class="font-dm-sans text-3xl font-bold text-slate-900">Toolbox for Research &amp; Teaching</h2>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-            <!-- Technical -->
-            <div class="reveal delay-100 bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                <h3 class="flex items-center gap-2 font-dm-sans text-lg font-bold text-slate-900 mb-5">
-                    <iconify-icon icon="lucide:code-2" width="20" class="text-blue-500"></iconify-icon>
-                    Technical
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Python</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">R</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">SQL</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Stata</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Git</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">LaTeX</span>
-                </div>
-            </div>
-
-            <!-- Economics & Analytics -->
-            <div class="reveal delay-200 bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                <h3 class="flex items-center gap-2 font-dm-sans text-lg font-bold text-slate-900 mb-5">
-                    <iconify-icon icon="lucide:bar-chart-3" width="20" class="text-blue-500"></iconify-icon>
-                    Economics &amp; Analytics
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Applied microeconometrics</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Causal inference</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Machine learning</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Text analysis</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Survey design</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Data visualisation</span>
-                </div>
-            </div>
-
-            <!-- Languages -->
-            <div class="reveal delay-300 bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-200/60 p-6">
-                <h3 class="flex items-center gap-2 font-dm-sans text-lg font-bold text-slate-900 mb-5">
-                    <iconify-icon icon="lucide:languages" width="20" class="text-blue-500"></iconify-icon>
-                    Languages
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">English (fluent)</span>
-                    <span class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-blue-50/80 border border-blue-200/50 rounded-full">Mandarin (native)</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+</main>
 
 <!-- Footer -->
 <footer class="border-t border-white/[0.06] bg-white/30 pt-20 pb-10 relative z-10">
@@ -707,34 +466,23 @@
             </div>
             <div class="flex gap-8 text-xs font-medium text-slate-600">
                 <a href="research.html" class="hover:text-slate-900 transition-colors">Research</a>
-                <a href="cv.html" class="hover:text-slate-900 transition-colors">CV</a>
+                <a href="cv.html" aria-current="page" class="hover:text-slate-900 transition-colors">CV</a>
                 <a href="contact.html" class="hover:text-slate-900 transition-colors">Contact</a>
             </div>
         </div>
         <div class="border-t border-white/[0.06] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
             <p class="text-[10px] text-slate-600 uppercase tracking-wider">&copy; 2026 Tianxiang Zheng.</p>
             <div class="flex gap-6">
-                <a href="https://github.com/zhengtxecon" class="text-slate-600 hover:text-slate-900 transition-colors"><iconify-icon icon="lucide:github" width="16"></iconify-icon></a>
-                <a href="https://scholar.google.com/citations?user=yMayrcEAAAAJ" class="text-slate-600 hover:text-slate-900 transition-colors"><iconify-icon icon="lucide:graduation-cap" width="16"></iconify-icon></a>
+                <a href="https://github.com/zhengtxecon" aria-label="GitHub" class="text-slate-600 hover:text-slate-900 transition-colors"><iconify-icon icon="lucide:github" width="16"></iconify-icon></a>
+                <a href="https://scholar.google.com/citations?user=yMayrcEAAAAJ" aria-label="Google Scholar" class="text-slate-600 hover:text-slate-900 transition-colors"><iconify-icon icon="lucide:graduation-cap" width="16"></iconify-icon></a>
             </div>
         </div>
     </div>
 </footer>
 
-<!-- Reveal Script -->
+
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const reveals = document.querySelectorAll('.reveal');
-        const revealOnScroll = () => {
-            const windowHeight = window.innerHeight;
-            reveals.forEach((reveal) => {
-                const elementTop = reveal.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 100) reveal.classList.add('active');
-            });
-        };
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll();
-
         // Nav scroll effect (match homepage)
         const nav = document.getElementById('main-nav');
         const handleNavScroll = () => {
@@ -751,7 +499,8 @@
         const iconClose = document.getElementById('menu-icon-close');
         if (menuBtn && mobileMenu) {
             menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
+                const closed = mobileMenu.classList.toggle('hidden');
+                menuBtn.setAttribute('aria-expanded', String(!closed));
                 iconOpen.classList.toggle('hidden');
                 iconClose.classList.toggle('hidden');
             });
