@@ -82,13 +82,13 @@
             stage.toggleAttribute('data-preparing', prepare);
             stage.inert = prepare;
             stage.setAttribute('role', 'region');
-            stage.setAttribute('aria-label', 'Interactive study');
+            stage.setAttribute('aria-label', 'Interactive portfolio');
             const page = location.pathname.split('/').pop() || 'index.html';
             const section = page.startsWith('blog') || document.body.dataset.root === '../' ? 'blog'
                 : page === 'citations.html' ? 'research' : page === 'thank-you.html' ? 'contact'
                 : page.split('.')[0];
             stage.dataset.section = section;
-            stage.innerHTML = '<p class="study-loading" role="status">Opening the study…</p>';
+            stage.innerHTML = '<p class="study-loading" role="status">London</p>';
             const content = document.querySelector('body > section, body > header, body > main');
             content.before(stage);
             const controller = new AbortController();
@@ -99,16 +99,28 @@
                 reveal() { stage.inert = false; stage.removeAttribute('data-preparing'); }
             };
             study = session;
+            // Direct references, long-form posts and the complete reading pages
+            // keep their original anchors and never start under a full-screen tour.
+            if (location.hash || new URL(location.href).searchParams.has('read') ||
+                !/^(index|research|teaching|cv|blog|contact)\.html$/.test(page) || document.body.dataset.root === '../') {
+                stage.className = 'city-reader';
+                const link = document.createElement('a');
+                link.href = new URL(section + '.html?view=immersive', base);
+                link.textContent = 'Explore London ↗';
+                stage.replaceChildren(link);
+                session.ready = Promise.resolve();
+                return session;
+            }
             session.ready = import(new URL('assets/js/study.js', base)).then(module => {
                 if (signal.aborted) return;
-                session.portraitRect = module.showStudy({ stage, section, base, signal, content });
+                module.showStudy({ stage, section, base, signal });
                 // Let WebGL draw before capturing the destination of the transition.
                 return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
             }).catch(error => {
                 if (signal.aborted) return;
                 console.warn('Study unavailable', error);
                 stage.className = 'study-unavailable';
-                stage.innerHTML = '<p role="status">The 3D study could not load. You can still read this page below.</p>';
+                stage.innerHTML = '<p role="status">The London scene could not load. You can still read this page below.</p>';
             });
             return session;
         }
@@ -163,73 +175,27 @@
         }
         apply(root.dataset.view, true);
 
-        // Give matching elements the same identity before and after layout. Limit
-        // snapshots to the visible part of the document, even on long CVs and posts.
-        const shared = [
-            '#main-nav .nav-brand', '#main-nav .nav-link', '#main-nav .nav-btn',
-            '.greeting', '.affiliation', '.bio', '.actions a', '.interests', '.note', '.research-intro p',
-            '.section-heading', '.paper', '.teaching-award', '.teaching-school h2', '.teaching-course',
-            '.cv-actions', '.cv-side', '.cv-sections > section', '.contact-card', '.citation-stat',
-            '.collection-card', '.blog-post-content > p', 'main article.reveal'
-        ].join(',');
-        const named = new Map();
-        function nameVisible(element, name) {
-            if (!element) return;
-            const box = element.getBoundingClientRect();
-            if (!box.width || !box.height || box.bottom < 0 || box.top > innerHeight || box.height > innerHeight * 2) return;
-            named.set(element, name);
-        }
-        function measure() {
-            nameVisible(picker, 'switcher');
-            document.querySelectorAll(shared).forEach((element, i) => nameVisible(element, 'item-' + i));
-            const stage = study?.stage;
-            const inRoom = stage && !stage.inert && stage.getBoundingClientRect().bottom > 100;
-            const title = inRoom && stage.querySelector('.study-title');
-            nameVisible(title?.offsetWidth ? title : document.querySelector('h1'), 'page-title');
-            if (!inRoom) {
-                nameVisible(document.querySelector('#hero-section .portrait img'), 'portrait');
-            } else {
-                const frame = study.portraitRect?.();
-                if (!frame) return;
-                // Cover the photo already painted into the canvas while its moving
-                // counterpart travels. Both layers follow the projected frame.
-                const {rect,clip} = frame;
-                const mat = document.createElement('div');
-                mat.className = 'study-photo-mat';
-                mat.style.cssText = `left:${rect.x}px;top:${rect.y}px;width:${rect.width}px;height:${rect.height}px;clip-path:polygon(${clip})`;
-                const target = mat.cloneNode();
-                target.className = 'study-photo-target';
-                stage.append(mat, target);
-                nameVisible(target, 'portrait');
-            }
-        }
-        function capture() {
-            measure();
-            for (const [element, name] of named) {
-                element.style.viewTransitionName = name;
-                if (name !== 'portrait' && name !== 'switcher') element.style.viewTransitionClass = 'moving-copy';
-            }
-        }
-        function clearCapture() {
-            for (const element of named.keys()) {
-                element.style.removeProperty('view-transition-name');
-                element.style.removeProperty('view-transition-class');
-            }
-            named.clear();
-            study?.stage.querySelectorAll('.study-photo-mat,.study-photo-target').forEach(el => el.remove());
+        let fracture;
+        function loadFracture() {
+            return fracture ??= import(new URL('assets/js/glass-transition.js', base));
         }
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         let request = 0;
         let active;
+        let pane;
+        picker.addEventListener('toggle', () => {
+            if (picker.open && root.dataset.view === 'glass' && !reduced.matches && document.startViewTransition) loadFracture().catch(() => {});
+        });
         // Resizing invalidates the viewport used for the captured elements.
         window.addEventListener('resize', event => {
             if (event.isTrusted) active?.skipTransition();
         });
-        async function switchView(mode) {
+        async function switchView(mode, origin) {
             const token = ++request;
             active?.skipTransition();
             active = null;
-            clearCapture();
+            pane?.remove();
+            pane = null;
             delete root.dataset.reflow;
             picker.removeAttribute('aria-busy');
             if (study?.stage.inert) {
@@ -237,6 +203,19 @@
                 study = null;
             }
             if (mode === root.dataset.view) return;
+            const leaving = root.dataset.view;
+            const chapter = study?.stage.dataset.chapter;
+            if (chapter && chapter !== study.stage.dataset.section) {
+                // Chapter changes occur inside a single WebGL scene. On leaving
+                // it, open the matching document, not the tour's starting page.
+                if (!reduced.matches) {
+                    await study.stage.animate([{opacity:1, transform:'scale(1)'}, {opacity:0, transform:'scale(1.09)'}],
+                        {duration:380,easing:'ease-in',fill:'forwards'}).finished.catch(() => {});
+                    if (token !== request) return;
+                }
+                location.assign(new URL(chapter + '.html?view=' + mode, base));
+                return;
+            }
             if (reduced.matches || !document.startViewTransition) {
                 apply(mode);
                 return;
@@ -249,31 +228,45 @@
                 if (token !== request) return;
                 picker.removeAttribute('aria-busy');
             }
+            if (leaving === 'glass') {
+                try {
+                    const glass = await loadFracture();
+                    if (token !== request) return;
+                    pane = glass.createPane(origin);
+                } catch (error) {
+                    console.warn('Glass transition unavailable', error);
+                    if (token === request) apply(mode);
+                    return;
+                }
+            }
             const position = readingPosition();
-            root.dataset.reflow = mode === 'immersive' ? 'enter' : study ? 'leave' : 'layout';
-            capture();
-            active = document.startViewTransition(() => {
-                if (token !== request) return;
-                clearCapture();
-                apply(mode, false, position);
-                capture();
-            });
+            root.dataset.reflow = leaving;
             try {
+                active = document.startViewTransition(() => {
+                    if (token !== request) return;
+                    apply(mode, false, position);
+                    pane?.mount();
+                });
+                active.ready.then(pane?.play, () => {});
                 await active.finished;
             } catch (error) {
-                if (!['TimeoutError', 'AbortError'].includes(error.name)) throw error;
+                if (!['TimeoutError', 'AbortError'].includes(error.name)) console.warn('Transition skipped', error);
                 if (token === request && root.dataset.view !== mode) apply(mode, false, position);
             } finally {
                 if (token === request) {
-                    clearCapture();
+                    pane?.remove();
+                    pane = null;
                     delete root.dataset.reflow;
                     active = null;
                 }
             }
         }
         for (const option of options) {
-            option.addEventListener('click', () => {
+            option.addEventListener('click', event => {
                 const mode = option.dataset.mode;
+                const rect = option.getBoundingClientRect();
+                const origin = event.detail ? [event.clientX, event.clientY] :
+                    [rect.left + rect.width / 2, rect.top + rect.height / 2];
                 picker.open = false;
                 trigger.focus({preventScroll: true});
                 try { localStorage.setItem(key, mode); } catch {}
@@ -282,7 +275,7 @@
                     url.searchParams.delete('view');
                     history.replaceState(history.state, '', url);
                 }
-                switchView(mode);
+                switchView(mode, origin);
             });
         }
         window.addEventListener('pageshow', event => {
