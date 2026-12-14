@@ -128,9 +128,18 @@
 }
 [data-mode=glass] .view-preview i { inset: 18% 9% auto auto; width: 33%; border: 2px solid #ffffff96; border-radius: 5px; box-shadow: 0 4px 8px #1c3d6150; }
 [data-mode=immersive] .view-preview {
-    background:radial-gradient(ellipse at 68% 55%,#ad762c,#32230d 46%,#090f10 88%);
+    background:radial-gradient(ellipse at 62% 40%,#3c376a,#0b1129 68%);
 }
-[data-mode=immersive] .view-preview i { inset:0;width:100%;height:100%;background:url('../images/human-machine.png') 76% center / cover; }
+[data-mode=immersive] .view-preview i {
+    inset:0;width:100%;height:100%;
+    background:radial-gradient(circle at 62% 40%,#fff 1px,#ffbe69 2px,transparent 12%),
+        repeating-radial-gradient(ellipse 60% 29% at 0% 84%,transparent 0 2px,#85d5ffcc 2.5px,transparent 3.3px) 0 100% / 56% 62% no-repeat;
+}
+[data-mode=immersive] .view-preview i::after,[data-mode=immersive] .view-preview i::before {
+    content:'';position:absolute;left:36%;top:24%;width:52%;height:32%;border:1px solid #ffe0aaab;
+    border-radius:100%;transform:rotate(-36deg);
+}
+[data-mode=immersive] .view-preview i::after { transform:rotate(62deg);border-color:#b4a4ff91; }
 .view-picker :focus-visible, #study :focus-visible { outline: 2px solid #7499fa; outline-offset: 2px; }
 @keyframes open-picker { from { opacity: 0; transform: translateY(-5px) scale(.93); } }
 @keyframes loading-prism { to { transform: rotateY(360deg); } }
@@ -910,14 +919,17 @@ html[data-view=immersive] #main-nav { background:#f5f0e6; color:#29251e; }
     #study *,#study *::before { animation:none!important;transition:none!important; }
 }
 /* The sculpture has its own dark studio. No city chrome on the opening shot. */
-#study[data-chapter=index] { background:#060c0e;--gold:#efcca0; }
+#study[data-chapter=index] { background:#080918;--gold:var(--tone,#ffcc93); }
 #study[data-chapter=index] .city-location { display:none; }
 #study[data-chapter=index] .city-shade {
     background:linear-gradient(0deg,#02070787,transparent 14%),linear-gradient(90deg,#03070855,transparent 42%);
 }
 #study[data-chapter=index]:not(.hand-ready) .city-canvas { visibility:hidden; }
 #study[data-chapter=index].over-hand { cursor:pointer; }
-#study[data-chapter=index].hand-unavailable { background:#060c0e url('../images/human-machine.png') center / cover; }
+#study[data-chapter=index].near-star { cursor:grab; }
+#study[data-chapter=index].tuning { cursor:grabbing; }
+#study[data-chapter=index].hand-unavailable { background:radial-gradient(ellipse at 70% 40%,#252655,#070820 62%); }
+#study[data-chapter=index] :is(.city-home h2 span,.city-count strong,.city-action i,.city-scroll svg) { transition:color .28s; }
 #study .city-home { left:6.65vw;pointer-events:none; }
 #study .city-home .city-action { pointer-events:auto; }
 #study .city-home .city-dots {
@@ -931,7 +943,7 @@ html[data-view=immersive] #main-nav { background:#f5f0e6; color:#29251e; }
 #study .city-home .city-dots button:first-child,
 #study .city-home .city-dots button::before { display:none; }
 #study .city-home .city-dots span { display:block;position:static;opacity:1;color:inherit;font:inherit;background:none;padding:0; }
-#study .city-home .city-dots button:is(:hover,.linked,:focus-visible) { color:#ffd38e;text-shadow:0 0 12px #ffbb6270; }
+#study .city-home .city-dots button:is(:hover,.linked,:focus-visible) { color:var(--tone);text-shadow:0 0 14px color-mix(in srgb,var(--tone) 42%,transparent); }
 #study .city-home .city-dots button:is(:hover,.linked,:focus-visible)::after {
     content:'';position:absolute;bottom:2px;left:0;right:0;height:1px;background:currentColor;
 }

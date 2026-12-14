@@ -86,7 +86,7 @@ export function showStudy({stage, section, base, signal}) {
     let world,hand;
     function resize() {
         const w=stage.clientWidth||innerWidth,h=stage.clientHeight||innerHeight;
-        renderer.setPixelRatio(Math.min(devicePixelRatio,1.8,Math.sqrt(2750000/(w*h))));
+        renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(4400000/(w*h))));
         renderer.setSize(w,h,false);
         world?.resize();
         hand?.resize();
@@ -249,6 +249,9 @@ export function showStudy({stage, section, base, signal}) {
         }
     },{passive:false});
     on(stage,'touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null;},{passive:true});
+    // A sweep that starts on the star or a finger plays the instrument.
+    // Keep ordinary swipes on the rest of the page for chapter navigation.
+    on(stage,'touchmove',()=>{if(stage.classList.contains('tuning'))touch=null;},{passive:true});
     on(stage,'touchend',e=>{
         if(!touch||dialog.open)return;
         const dy=touch.clientY-e.changedTouches[0].clientY;

@@ -56,7 +56,7 @@ function joint(rate) {
 // A dark studio with broad overhead softboxes, narrow edge strips and a
 // warm bounce below the lens. Both materials see the same environment.
 const studio=`
-    uniform vec3 focus;
+    uniform vec3 focus,ink;
     uniform float age,power,t;
     uniform sampler2D sky;
     uniform float studioReady;
@@ -97,7 +97,7 @@ const studio=`
         vec3 l=d/max(1.,len);
         float bounce=.068+diffusion*max(dot(n,l),0.);
         float spec=pow(max(0.,dot(n,normalize(l+vec3(0.,0.,1.)))),24.);
-        return vec3(1.,.43,.115)*power*(bounce+2.4*spec)/(1.+.00043*len*len);
+        return ink*ink*power*(bounce+2.4*spec)/(1.+.00043*len*len);
     }
 `;
 const metalVertex=`
@@ -142,7 +142,7 @@ const metalFragment=studio+`
         float key=max(0.,dot(n,vec3(-.54,.78,.32)));
         float lit=visibility(n);
         vec3 a=m<.5?vec3(.067,.082,.1):m<1.5?vec3(.45,.5,.55):m<2.5?vec3(.64,.33,.132):
-               m<3.5?vec3(.026,.031,.035):m<4.5?vec3(.74,.78,.81):vec3(.57,.6,.61);
+               m<3.5?vec3(.026,.031,.035):m<4.5?vec3(.74,.78,.81):vec3(.84,.87,.97);
         float enamel=step(4.5,m);
         vec3 spec=mix(a,vec3(.29,.32,.34),enamel);
         vec3 c=room(r,rough)*(spec+edge*.32)*mix(.29,1.,lit);
@@ -153,12 +153,13 @@ const metalFragment=studio+`
         float falloff=1.-.68*smoothstep(65.,530.,length(world-focus));
         c*=falloff;
         c+=contact(n,.72)*(.6+.48*a);
-        gl_FragColor=vec4(grade(c),1.);
+        vec3 edgeInk=mix(vec3(.21,.42,1.),ink,.24);
+        gl_FragColor=vec4(grade(c)+edgeInk*(.44*edge+.065*enamel),1.);
     }`;
 
-// Smooth skin weights are authored on a single, watertight glass surface.
+// Smooth skin weights are authored on a single, watertight surface.
 // Both faces use identical rotations, including the bends at the finger bases.
-const glassVertex=`
+const weaveVertex=`
     uniform vec3 root[5];
     uniform float bend[5];
     attribute vec4 weight;
@@ -180,90 +181,51 @@ const glassVertex=`
         world=(modelMatrix*vec4(v,1.)).xyz;
         gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`;
-const backFragment=`
-    varying vec3 N,world;
-    void main(){
-        gl_FragColor=vec4(normalize(N)*.5+.5,clamp((world.z+400.)/800.,0.,1.));
-    }`;
-const glassFragment=studio+`
-    uniform sampler2D back;
-    uniform sampler2D caustic;
-    uniform float glassReady;
-    uniform vec2 resolution;
-    uniform float scale;
-    // Shallow folds across the digital joints, expressed in the local
-    // tangent of each knuckle rather than locked to the camera.
-    float fold(vec2 p,vec2 axis){
-        vec2 d=vec2(dot(p,axis),dot(p,vec2(-axis.y,axis.x)));
-        float x=d.x+.007*d.y*d.y+.47*sin(d.y*.23);
-        float crease=sin(x*.93)*exp(-.036*x*x);
-        return crease*(1.-smoothstep(12.,30.,abs(d.y)));
+// A family of travelling level sets on the skinned hand. The contours
+// stay attached to the anatomy as the finger bones lift and relax.
+const weaveFragment=`
+    uniform float age,t,power,tension;
+    uniform vec3 focus,ink;
+    varying vec3 world,N,rest;
+    float thread(float phase,float weight){
+        float width=max(fwidth(phase),.012);
+        float x=abs(fract(phase+.5)-.5);
+        float a=1.-smoothstep(.0,width*weight,x);
+        return mix(a,.16, smoothstep(.31,.75,width));
     }
     void main(){
         vec3 n=normalize(N);
-        // Engraved ridges follow the pad in its unbent coordinates.
-        vec2 pad=rest.xy-vec2(-67.,-35.);
-        pad=mat2(.94,-.342,.342,.94)*pad;
-        float etch=length(vec2(.68*pad.x,pad.y+.002*pad.x*pad.x));
-        float line=sin(etch*1.85+.16*pad.x+sin(.12*pad.y));
-        float printMask=(1.-smoothstep(14.,28.,etch))*smoothstep(24.,46.,rest.z);
-        n=normalize(n+vec3(.042,.061,0.)*line*printMask);
-        vec2 hand=rest.xy+vec2(1061.,-358.);
-        float folds=fold(hand-vec2(866.,-439.),vec2(.88,.48))
-                   +fold(hand-vec2(954.,-404.),vec2(.94,.34))
-                   +fold(hand-vec2(904.,-537.),vec2(.94,-.34))
-                   +fold(hand-vec2(995.,-588.),vec2(.7,-.71))
-                   +fold(hand-vec2(946.,-692.),vec2(.38,-.92))
-                   +fold(hand-vec2(867.,-746.),vec2(.37,-.93))
-                   +fold(hand-vec2(829.,-606.),vec2(.94,.34));
-        vec2 nail=mat2(.91,-.415,.415,.91)*(hand-vec2(885.,-584.));
-        vec2 corner=abs(nail)-vec2(18.,10.);
-        float rim=length(max(corner,vec2(0.)))+min(max(corner.x,corner.y),0.)-9.;
-        float cuticle=exp(-rim*rim*.27)*smoothstep(152.,185.,rest.z);
-        n=normalize(n+vec3(.075,.037,0.)*folds+vec3(nail*.005,0.)*cuticle);
-        n=normalize(n+vec3(sin(.127*rest.x+.44*sin(.44*rest.y)),sin(rest.y*.18+rest.z*.12),0.)*.009);
-        vec2 uv=gl_FragCoord.xy/resolution;
-        vec4 exitFace=texture2D(back,uv);
-        float thickness=clamp(world.z-(exitFace.a*800.-400.),0.,330.);
-        vec3 ray=refract(vec3(0.,0.,-1.),n,.68);
-        vec2 shift=ray.xy*thickness*.68*scale/resolution;
-        vec4 other=texture2D(back,uv+shift);
-        vec3 b=normalize(mix(exitFace,other,step(.001,other.a)).rgb*2.-1.);
-        vec3 outRay=refract(ray,-b,1.47);
-        float tir=1.-step(.01,length(outRay));
-        vec3 inner=reflect(ray,b);
-        vec3 r=reflect(vec3(0.,0.,-1.),n);
-        float edge=pow(1.-clamp(n.z,0.,1.),3.);
-        float fresnel=.057+.86*edge;
-        vec3 fog=exp(-thickness*vec3(.009,.005,.0038));
-        vec3 through=mix(vec3(.022,.054,.076),vec3(.004,.011,.019),smoothstep(0.,235.,thickness));
-        through+=room(outRay,.055)*.21*(1.-tir);
-        through+=room(inner,.041)*(.12+tir*.61);
-        vec3 c=through*fog+vec3(.007,.017,.026)*(1.-fog);
-        c=mix(c,room(r,.025),fresnel);
-        // The internal light field is baked on this sculpt at rest. Project
-        // in bind coordinates, keeping Fresnel, occlusion and contact live.
-        vec2 filmUV=(hand-vec2(113.,-1066.))/vec2(1024.,768.);
-        vec3 bounce=texture2D(caustic,filmUV).rgb;
-        float mask=smoothstep(0.,.075,min(filmUV.x,filmUV.y))*glassReady;
-        c=mix(c,c*.56+bounce*(.49+.4*max(n.z,0.)),mask);
-        c+=vec3(.12,.22,.31)*edge*(.55+.45*n.y);
-        c+=.018*printMask*(1.+line)+.034*cuticle;
-        c+=vec3(.04,.067,.082)*smoothstep(175.,196.,rest.z)*(1.-smoothstep(-5.,0.,rim));
-        c*=1.-.52*smoothstep(96.,650.,length(world-focus));
-        c+=contact(n,1.12);
-        float dist=length(world-focus);
-        float wave=exp(-pow(abs(dist-age*530.)/44.,2.))*exp(-age*3.);
-        // The moving amber source lights the same ridges as the studio.
-        float ridges=dot(bounce,vec3(.22,.68,.1))*mask;
-        c+=vec3(1.,.46,.145)*(.12+.72*edge+tir*.33+1.62*ridges)*(wave*.69+power*exp(-dist*.011));
-        // Faint tool marks in the optical casting catch grazing light.
-        float fleck=hash(floor((rest.xy+rest.z*.31)*1.2));
-        c+=smoothstep(.996,.9999,fleck)*.075*(1.+edge);
-        gl_FragColor=vec4(grade(c),1.);
+        vec3 p=rest;
+        float d=length(world-focus);
+        float arrive=exp(-d*.005)*power;
+        float pulse=exp(-pow(abs(d-age*1460.)/65.,2.))*exp(-age*2.);
+        float s=p.x*.73+p.y*.68;
+        float v=-p.x*.68+p.y*.73;
+        float flow=sin(.013*s-t*.59+sin(v*.014))*.63+sin(.005*s+t*.28)*.37;
+        float pull=exp(-d*.006)*(tension*18.+6.)*sin(d*.058-t*3.8);
+        float z=p.z*.74+v*.58+flow*23.+16.*sin(.014*p.x+.012*p.z+t*.4);
+        float phase=(z+pull+pulse*24.)/6.75-t*.27;
+        float fibers=thread(phase,1.38);
+        float bright=thread(phase/6.,1.94);
+        float secondary=thread((s+flow*33.+p.z*.54)/19.-t*.09,.9);
+        float glint=pow(max(0.,cos(.027*s-.105*z-t*2.2)),22.);
+        float fringe=pow(1.-abs(n.z),2.6);
+        float shade=.46+.54*max(0.,dot(n,normalize(vec3(-.22,.86,.62))));
+        float gradient=.5+.5*sin(.008*s+.012*v-.6+t*.29);
+        vec3 blue=mix(vec3(.32,.24,.98),vec3(.095,.89,1.),gradient);
+        blue=mix(blue,vec3(.72,.44,.99),smoothstep(20.,170.,p.z)*.91);
+        float dye=clamp(arrive*1.32+pulse*.8+tension*.18,0.,1.);
+        vec3 silk=mix(blue,ink,dye);
+        vec3 snow=mix(silk,vec3(1.),.58);
+        vec3 c=vec3(.009,.013,.054)+silk*(.044+shade*.09+.14*fringe);
+        c+=silk*shade*(fibers*.96+secondary*.09);
+        c+=snow*(.39*bright+.36*fringe+.56*glint*fibers);
+        c+=ink*(.5*arrive*arrive+.48*pulse);
+        c+=snow*pow(fibers*secondary,2.)*.58;
+        gl_FragColor=vec4(c,1.);
     }`;
 
-function glassGeometry(data) {
+function handGeometry(data) {
     // Vertex count, triangle count, signed sixteenth-unit XYZ, signed
     // normals, five normalized skin weights, then 16-bit triangle indices.
     const [n,count]=new Uint32Array(data,0,2);
@@ -289,14 +251,14 @@ function glassGeometry(data) {
 
 function field(uniforms) {
     const data=[];
-    for(let i=0;i<1150;i++)data.push(Math.random(),Math.random(),Math.random());
+    for(let i=0;i<2400;i++)data.push(Math.random(),Math.random(),Math.random());
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(data,3));
     const material=new T.ShaderMaterial({
         uniforms,transparent:true,blending:T.AdditiveBlending,depthTest:false,depthWrite:false,
         vertexShader:`
             uniform float t,age,ratio,power;
-            uniform vec3 focus;
+            uniform vec3 focus,ink;
             varying vec3 color;
             void main(){
                 float u=position.x,a=position.y*6.283185,z=position.z;
@@ -309,7 +271,7 @@ function field(uniforms) {
                     float r=(7.+145.*arc*arc)*(.5+power*.65);
                     p=focus+normalize(vec3(cos(a+t),sin(a+t),sin(u*51.)))*r;
                     p.y+=arc*arc*54.;
-                    alpha=(1.-arc)*(.1+.36*power);
+                    alpha=(1.-arc)*(.11+.46*power);
                     size=1.+2.1*z;
                 }else if(z<.82){
                     p=focus+normalize(dir)*wave*(95.+u*240.);
@@ -317,10 +279,10 @@ function field(uniforms) {
                     size=1.+u*3.6;
                 }else{
                     p=vec3(u*1830.-1100.,mod(position.y*1140.+t*8.,1140.)-650.,z*1400.-1230.);
-                    size=1.1+pow(z,29.)*10.;
-                    alpha=.21*(.62+.38*sin(a*4.+t*.76));
+                    size=1.15+pow(z,29.)*2.6;
+                    alpha=.48*(.62+.38*sin(a*4.+t*.76));
                 }
-                color=mix(vec3(1.,.53,.12),vec3(1.,.87,.57),u)*alpha;
+                color=mix(ink,vec3(.82,.94,1.),u)*alpha;
                 gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
                 gl_PointSize=max(1.,size*ratio);
             }`,
@@ -334,6 +296,70 @@ function field(uniforms) {
     return points;
 }
 
+// Three tilted orbits share a focus between the fingertips.
+// Project their front and back arcs separately using real depth testing.
+function orrery(uniforms){
+    const paths=new T.Group();
+    const material=new T.ShaderMaterial({
+        uniforms,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+        vertexShader:`
+            uniform float t,age,tension,proximity,motif;
+            uniform vec3 focus;
+            attribute vec3 param;
+            varying vec3 orbit;
+            void main(){
+                float u=param.x,id=param.y,edge=param.z;
+                float angle=.42+id*1.91+.15*sin(t*.34+id)+motif*.21;
+                float radius=(87.+id*42.)*(1.-.22*tension)*(.28+.72*proximity);
+                radius*=1.+.88*(1.-exp(-age*4.))*exp(-age*2.4);
+                float tilt=.31+.16*sin(t*.39+.73+id*2.);
+                vec2 p=vec2(cos(u),sin(u)*tilt)*radius;
+                vec2 norm=normalize(vec2(cos(u)*tilt,sin(u)));
+                p+=norm*edge*7.;
+                p=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*p;
+                vec3 q=focus+vec3(p,sin(u)*radius*.91);
+                orbit=vec3(u,id,edge);
+                gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);
+            }`,
+        fragmentShader:`
+            uniform float t,age,tension,proximity,ratio,motif;
+            uniform vec3 ink;
+            varying vec3 orbit;
+            void main(){
+                float u=orbit.x,id=orbit.y;
+                float head=t*(.45+.19*id)*(id>1.5?-1.:1.)+id*2.638+motif;
+                float d=mod(head-u+3.14159,6.283185)-3.14159;
+                float speed=id>1.5?-1.:1.;
+                float trail=exp(-abs(d)*2.1)*smoothstep(-.03,.09,d*speed);
+                float dash=step(.76,fract(u*15.2789));
+                float line=1.-smoothstep(0.,.16/max(.38,ratio),abs(orbit.z));
+                float bead=length(vec2(d*(11.+id*5.),orbit.z));
+                float satellite=1.-smoothstep(.16,.38,bead);
+                float glow=exp(-bead*3.);
+                vec3 color=mix(ink,vec3(.62,.82,1.),id*.33);
+                float light=(.26+.22*dash+.54*trail)*line+.64*glow+satellite;
+                gl_FragColor=vec4((color*light+vec3(.74)*satellite)*proximity,1.);
+            }`
+    });
+    const param=[],index=[];
+    for(let i=0;i<3;i++){
+        for(let k=0;k<=240;k++){
+            const j=param.length/3;
+            for(const sign of [-1,1])param.push(k*Math.PI/120,i,sign);
+            if(k<240)index.push(j,j+2,j+1,j+1,j+2,j+3);
+        }
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute('param',new T.Float32BufferAttribute(param,3));
+    g.setAttribute('position',g.attributes.param);
+    g.setIndex(index);
+    const rings=new T.Mesh(g,material);
+    material.side=T.DoubleSide;material.forceSinglePass=true;
+    rings.frustumCulled=false;
+    paths.add(rings);
+    return paths;
+}
+
 function light(uniforms) {
     return new T.Mesh(new T.PlaneGeometry(480,480),new T.ShaderMaterial({
         uniforms,transparent:true,blending:T.AdditiveBlending,depthTest:false,depthWrite:false,
@@ -344,116 +370,57 @@ function light(uniforms) {
             }`,
         fragmentShader:`
             varying vec2 st;
-            uniform float power,t,age;
+            uniform vec3 ink;
+            uniform float power,t,age,tension,proximity,motif;
             void main(){
                 vec2 p=(st-.5)*480.;
                 float r=length(p);
-                float burst=exp(-age*4.);
-                float ring=exp(-r*r*.11);
-                float glow=exp(-r*.024)*.29+exp(-r*.135)*.86+.7*ring;
-                float flare=exp(-abs(p.y)*.48-abs(p.x)*.012)*(.13*power+burst);
-                vec3 amber=vec3(1.,.62,.3);
-                gl_FragColor=vec4(amber*glow*power+vec3(1.,.88,.62)*(flare+ring*.35+burst*exp(-r*.041)),1.);
+                float a=atan(p.y,p.x+1.e-5);
+                float burst=exp(-age*6.);
+                float glow=.26*exp(-r*.025)+.72*exp(-r*.11);
+                float intensity=4.+floor(motif+.5);
+                float corona=pow(abs(cos((a+t*.18)*intensity)),14.);
+                float star=pow(abs(cos((a+.29)*2.)),52.);
+                float sun=1.-smoothstep(4.,7.8+sin(t*1.9),r);
+                float spokes=(corona*.62+star)*exp(-r*.058)*proximity;
+                float wave=exp(-abs(r-age*540.)*.33)*burst;
+                vec3 c=ink*(glow+spokes+wave)*power;
+                c+=vec3(1.,.98,.88)*(sun+.73*star*exp(-r*.084)+burst*exp(-r*.036));
+                gl_FragColor=vec4(c,1.);
             }`
     }));
 }
 
-function atmosphere() {
+function atmosphere(uniforms) {
     const mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-        depthTest:false,depthWrite:false,
+        uniforms,depthTest:false,depthWrite:false,
         vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,1.,1.);}`,
         fragmentShader:`
             varying vec2 st;
+            uniform vec2 sunPosition;
+            uniform vec3 ink;
+            uniform float t,tension;
             void main(){
-                vec2 p=st-vec2(.66,.56);
-                float beam=st.x-st.y*.42;
-                float shaft=exp(-pow(abs(beam-.35)*5.,2.))*(.62+.38*st.y);
-                float haze=exp(-dot(p,p)*6.);
-                float grain=fract(sin(dot(gl_FragCoord.xy,vec2(17.36,77.28)))*43912.34)-.5;
-                vec3 bg=vec3(.009,.023,.034)+vec3(.038,.086,.12)*haze;
-                bg+=vec3(.063,.111,.141)*shaft*(.84+.105*sin(beam*63.)+.031*sin(beam*179.));
-                bg+=vec3(.026,.062,.076)*exp(-abs(beam-.42)*19.)*st.y;
-                gl_FragColor=vec4(bg+grain*.018,1.);
+                vec2 p=st-sunPosition;
+                float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
+                vec3 bg=vec3(.018,.023,.063);
+                bg+=vec3(.024,.06,.125)*exp(-dot(p,p)*5.);
+                bg+=vec3(.066,.026,.107)*exp(-abs(p.x*.86+p.y*.39+.23)*5.);
+                bg+=ink*exp(-length(p)*9.)*(.067+.095*tension);
+                float vignette=clamp(1.-1.05*dot(st-.5,st-.5),.45,1.);
+                gl_FragColor=vec4(bg*vignette+grain*.025,1.);
             }`
     }));
     mesh.renderOrder=-10;mesh.frustumCulled=false;
     return mesh;
 }
 
-
-// A small aperture pass places focus at the meeting point. The depth buffer
-// also occludes grazing light in the gaps between neighbouring metal parts.
-function lens(uniforms,camera) {
-    const frame=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1)});
-    const screen=new T.Scene();
-    const centre=new T.Vector3();
-    const material=new T.ShaderMaterial({
-        depthTest:false,depthWrite:false,
-        uniforms:{frame:{value:frame.texture},depthMap:{value:frame.depthTexture},
-            resolution:uniforms.resolution,scale:uniforms.scale,centre:{value:centre},
-            range:{value:camera.far-camera.near}},
-        vertexShader:`
-            varying vec2 st;
-            void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}
-        `,
-        fragmentShader:`
-            uniform sampler2D frame,depthMap;
-            uniform vec2 resolution;
-            uniform vec3 centre;
-            uniform float scale,range;
-            varying vec2 st;
-            void main(){
-                vec3 c=texture2D(frame,st).rgb;
-                float depth=texture2D(depthMap,st).r;
-                float radial=length((st-centre.xy)*resolution)/scale;
-                float dz=abs(depth-centre.z)*range;
-                float defocus=smoothstep(58.,458.,dz*.82+radial*.63);
-                float radius=.51+scale*2.64*defocus;
-                vec2 offset=vec2(.0,1.);
-                vec3 acc=c*1.5;
-                float shadow=0.;
-                bool model=depth<.999;
-                if(model||max(c.r,c.b)>.06){
-                    for(int i=0;i<12;i++){
-                        offset=mat2(-.73737,.67549,-.67549,-.73737)*offset;
-                        float d=sqrt((float(i)+.5)/12.);
-                        vec2 dp=offset*d/resolution;
-                        acc+=textureLod(frame,st+dp*radius,0.).rgb;
-                        if(model){
-                            float occluder=textureLod(depthMap,st+dp*scale*20.,0.).r;
-                            float delta=(depth-occluder)*range;
-                            shadow+=smoothstep(5.,28.,delta)*(1.-smoothstep(42.,142.,delta));
-                        }
-                    }
-                    c=acc/13.5;
-                    c*=exp(-.105*shadow);
-                }
-                vec2 v=st-vec2(.58,.52);
-                c*=1.-.53*dot(v,v);
-                float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
-                gl_FragColor=vec4(c+grain*.018,1.);
-            }
-        `
-    });
-    const quad=new T.Mesh(new T.PlaneGeometry(2,2),material);
-    quad.frustumCulled=false;screen.add(quad);
-    return {
-        resize(w,h){frame.setSize(w,h);},
-        draw(renderer,scene){
-            centre.copy(uniforms.focus.value).project(camera).multiplyScalar(.5).addScalar(.5);
-            renderer.setRenderTarget(frame);
-            renderer.render(scene,camera);
-            renderer.setRenderTarget(null);
-            renderer.render(screen,camera);
-        },
-        dispose(){frame.dispose();quad.geometry.dispose();material.dispose();}
-    };
-}
-
 export function sculpture(renderer,stage,signal,wake,reduced,choose) {
     const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,1,5000);
     camera.position.z=2000;
-    const back=new T.WebGLRenderTarget(1,1);
+    // Display-referred colours for the five navigation destinations.
+    const tones=['#ffb453','#61eaff','#c29bff','#ff7695','#83f8b0'];
+    const palette=tones.map(hex=>new T.Color(hex).convertLinearToSRGB());
     const shadow=new T.WebGLRenderTarget(1024,1024,{depthTexture:new T.DepthTexture(1024,1024)});
     const key=new T.OrthographicCamera(-495,495,495,-495,40,2260);
     key.layers.set(2);
@@ -463,32 +430,20 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
     const roots=[[751,525,4],[827,547,-61],[824,603,-114],[761,690,-118],[722,675,103]].map(a=>point(a).sub(base));
     const uniforms={
         focus:{value:new T.Vector3()},power:{value:1},age:{value:8},t:{value:0},ratio:{value:1},
-        back:{value:back.texture},resolution:{value:new T.Vector2()},scale:{value:1},
+        ink:{value:palette[0].clone()},motif:{value:0},proximity:{value:1},
+        sunPosition:{value:new T.Vector2()},tension:{value:0},
         root:{value:roots},bend:{value:new Float32Array(5)},
-        sky:{value:null},caustic:{value:null},studioReady:{value:0},glassReady:{value:0},
+        sky:{value:null},studioReady:{value:0},
         keyMatrix:{value:new T.Matrix4()},shadowMapKey:{value:shadow.depthTexture}
     };
-    // These optical maps refine the live shaders progressively, so the
-    // chapter controls need not wait on either image before accepting input.
-    const loader=new T.TextureLoader();
-    function loadLight(path,name,ready){
-        const texture=loader.load(new URL(path,import.meta.url).href,()=>{
-            if(signal.aborted)return;
-            uniforms[name].value=texture;
-            uniforms[ready].value=1;
-            wake();
-        },undefined,()=>{if(!signal.aborted)console.warn('Lighting texture unavailable',name);});
-        texture.colorSpace=T.SRGBColorSpace;
-        texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-        if(name==='sky')texture.wrapS=T.RepeatWrapping;
-        return texture;
-    }
-    const sky=loadLight('../images/hand-studio.webp','sky','studioReady');
-    const caustic=loadLight('../images/glass-optics.webp','caustic','glassReady');
-    const optics=lens(uniforms,camera);
+    const sky=new T.TextureLoader().load(new URL('../images/hand-studio.webp',import.meta.url).href,()=>{
+        if(signal.aborted)return;
+        uniforms.sky.value=sky;uniforms.studioReady.value=1;wake();
+    });
+    sky.colorSpace=T.SRGBColorSpace;
+    sky.wrapS=T.RepeatWrapping;
     const human=new T.Group();
-    const glass=new T.ShaderMaterial({uniforms,vertexShader:glassVertex,fragmentShader:glassFragment});
-    const rear=new T.ShaderMaterial({uniforms,vertexShader:glassVertex,fragmentShader:backFragment,side:T.BackSide});
+    const weave=new T.ShaderMaterial({uniforms,vertexShader:weaveVertex,fragmentShader:weaveFragment});
     const steel=new T.ShaderMaterial({uniforms,vertexShader:metalVertex,fragmentShader:metalFragment});
     const {root:robot,middle,proximal,palm,folded}=mechanism(steel);
     robot.traverse(part=>part.layers.enable(2));
@@ -504,8 +459,8 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
             return new Response(stream).arrayBuffer();
         }).then(data=>{
             if(signal.aborted)return;
-            skin=new T.Mesh(glassGeometry(data),glass);
-            skin.layers.enable(1);human.add(skin);
+            skin=new T.Mesh(handGeometry(data),weave);
+            human.add(skin);
             stage.classList.add('hand-ready');wake();
         }).catch(error=>{
             if(signal.aborted)return;
@@ -518,15 +473,17 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
     const curled=folded.map((part,i)=>({...part,flex:joint(13-i*1.5)}));
     const reach=reachMotion(),wrist=joint(16),luminance=joint(21);
     const glowOffset=new T.Vector3();
-    const screenColor=new T.Color();
+    const starTarget=new T.Vector3(),flight=new T.Vector3();
+    const chord=joint(14),orbit=joint(12),attraction=joint(13);
     const spark=light(uniforms);
-    scene.add(atmosphere(),field(uniforms),spark);
+    scene.add(atmosphere(uniforms),orrery(uniforms),field(uniforms),spark);
     const local=fingertips.map(p=>point(p).sub(base));
     const target=new T.Vector3(),screen=new T.Vector3(),pointer=new T.Vector2();
     const buttons=Array.from(stage.querySelectorAll('.city-dots button'));
+    buttons.slice(1).forEach((b,i)=>b.style.setProperty('--tone',tones[i]));
     const on=(el,name,fn)=>el.addEventListener(name,fn,{signal});
     let w,h,scale,cx,cy,drag,hover=0,armed=0,arrived=null;
-    let yaw=0,pitch=0,releaseTimer,previousTime;
+    let yaw=0,pitch=0,releaseTimer,previousTime,starHit=false,pluck=-10;
     function resize(){
         w=stage.clientWidth;h=stage.clientHeight;
         const compact=w/h<=1.05||w<=680;
@@ -536,10 +493,7 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
         camera.left=-cx/scale;camera.right=(w-cx)/scale;
         camera.top=cy/scale;camera.bottom=(cy-h)/scale;
         camera.updateProjectionMatrix();camera.updateMatrixWorld();
-        uniforms.ratio.value=uniforms.scale.value=scale*renderer.getPixelRatio();
-        const size=renderer.getDrawingBufferSize(uniforms.resolution.value);
-        back.setSize(Math.ceil(size.x*.8),Math.ceil(size.y*.8));
-        optics.resize(size.x,size.y);
+        uniforms.ratio.value=scale*renderer.getPixelRatio();
     }
     resize();
 
@@ -547,6 +501,7 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
         clearTimeout(releaseTimer);releaseTimer=undefined;
         if(armed||i===hover)return;
         hover=i;
+        stage.style.setProperty('--tone',tones[(i||1)-1]);
         buttons.forEach((b,j)=>b.classList.toggle('linked',i>0&&i===j));
         stage.classList.toggle('over-hand',!!i);
         wake();
@@ -557,6 +512,7 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
     }
     signal.addEventListener('abort',()=>clearTimeout(releaseTimer),{once:true});
     function near(e) {
+        starHit=false;
         if(stage.dataset.chapter!=='index'||stage.inert||e.target.closest('button,dialog,a,nav'))return 0;
         const bounds=stage.getBoundingClientRect();
         pointer.set(e.clientX-bounds.left,e.clientY-bounds.top);
@@ -566,6 +522,9 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
             const d=Math.hypot(cx+screen.x*scale-pointer.x,cy-screen.y*scale-pointer.y);
             if(d<distance){distance=d;best=j+1;}
         });
+        const star=uniforms.focus.value;
+        const gap=Math.hypot(cx+star.x*scale-pointer.x,cy-star.y*scale-pointer.y);
+        starHit=gap<Math.max(13,scale*24)&&gap<distance;
         return best;
     }
     buttons.forEach((btn,i)=>{
@@ -578,7 +537,13 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
         if(drag) {
             const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
             if(Math.hypot(dx,dy)>9)drag.moved=true;
-            if(drag.moved){
+            if(drag.moved&&drag.star){
+                const hit=near(e);
+                if(hit&&hit!==hover)pluck=performance.now()*.001;
+                highlight(hit);
+                stage.classList.add('tuning');
+                wake();
+            }else if(drag.moved){
                 highlight(0);
                 yaw=T.MathUtils.clamp(dx/w*.76,-.17,.17);
                 pitch=T.MathUtils.clamp(dy/h*.7,-.11,.11);
@@ -586,19 +551,23 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
             }
         }else if(!e.target.closest('.city-dots')){
             const i=near(e);
+            stage.classList.toggle('near-star',starHit);
+            if(starHit&&!hover)return;
             if(i)highlight(i);else relax();
-        }
+        }else stage.classList.remove('near-star');
     });
     on(stage,'pointerdown',e=>{
-        if(stage.dataset.chapter!=='index'||stage.inert||e.button||!e.isPrimary||e.target.closest('button,dialog,a,nav'))return;
+        if(armed||stage.dataset.chapter!=='index'||stage.inert||e.button||!e.isPrimary||e.target.closest('button,dialog,a,nav'))return;
         const i=near(e);
-        drag={id:e.pointerId,x:e.clientX,y:e.clientY,i};
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,i:starHit?0:i,star:starHit||!!i};
         stage.setPointerCapture(e.pointerId);
-        highlight(i);
+        if(!starHit)highlight(i);
     });
     function release(e) {
         if(drag?.id!==e.pointerId)return;
         const tap=e.type==='pointerup'&&!drag.moved&&drag.i;
+        if(drag.star&&!tap)pluck=performance.now()*.001;
+        stage.classList.remove('tuning','near-star');
         drag=null;
         if(tap)choose(tap);
         else highlight(0);
@@ -617,6 +586,8 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
     }
     function reset(){
         armed=0;arrived=null;drag=null;previousTime=undefined;
+        stage.classList.remove('tuning','near-star');
+        pluck=-10;
         uniforms.age.value=8;highlight(0);reach.reset();
     }
     function render(time,dt,mouse,intro){
@@ -646,7 +617,7 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
         });
         target.copy(local[j]).applyQuaternion(human.quaternion).add(human.position);
         const angle=fingertips[j][3];
-        const gap=armed?recoil*35:hover?14:29+Math.sin(t*1.13)*3+intro*50;
+        const gap=armed?recoil*40:hover?27:57+Math.sin(t*1.13)*4+intro*50;
         const approach=.61+angle;
         const destination=screen.copy(target);
         destination.x+=Math.cos(approach)*gap;
@@ -676,18 +647,33 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
         }
         // Keep the glow on the moving titanium tip until the last few cm.
         const distance=robot.position.distanceTo(target);
-        const close=1-T.MathUtils.smoothstep(distance,30,105);
+        const playing=drag?.star&&drag.moved;
+        const close=playing?1:1-T.MathUtils.smoothstep(distance,30,105);
         const focus=uniforms.focus.value;
         // Smooth the offset, not the world position. The light can settle
         // between the tips without detaching or jumping on a target change.
         screen.subVectors(target,robot.position).multiplyScalar(close*.5);
         glowOffset.lerp(screen,resetPose?1:1-Math.exp(-elapsed*26));
-        focus.copy(robot.position).add(glowOffset);
+        starTarget.copy(robot.position).add(glowOffset);
+        if(playing){
+            starTarget.set((pointer.x-cx)/scale,(cy-pointer.y)/scale,hover?target.z:60);
+            if(hover)starTarget.lerp(target,.17);
+            flight.copy(starTarget).sub(robot.position).sub(glowOffset);
+        }else{
+            flight.multiplyScalar(resetPose?0:Math.exp(-elapsed*10));
+            starTarget.add(flight);
+        }
+        focus.copy(starTarget);
         spark.position.copy(focus);
-        const power=.26+close*(hover?1.12:1.01)+press*.47;
+        uniforms.sunPosition.value.set((cx+focus.x*scale)/w,1.-(cy-focus.y*scale)/h);
+        uniforms.ink.value.lerp(palette[j],resetPose?1:1-Math.exp(-elapsed*9));
+        uniforms.tension.value=chord(hover?1:0,elapsed,resetPose);
+        uniforms.motif.value=orbit(j,elapsed,resetPose);
+        uniforms.proximity.value=attraction(close,elapsed,resetPose);
+        const power=.23+close*(hover?1.05:1.01)+press*.53;
         uniforms.power.value=luminance(power,elapsed,resetPose);
         uniforms.t.value=t;
-        uniforms.age.value=arrived===null?8:now-arrived;
+        uniforms.age.value=arrived===null?(still||armed?8:Math.min(8,now-pluck)):now-arrived;
         palm.getWorldPosition(keyTarget);
         key.position.copy(keyTarget).add(keyOffset);
         key.lookAt(keyTarget);key.updateMatrixWorld();
@@ -697,22 +683,12 @@ export function sculpture(renderer,stage,signal,wake,reduced,choose) {
         renderer.render(scene,key);
         scene.overrideMaterial=null;
         renderer.setRenderTarget(null);
-        if(skin){
-            // A depth and exit-normal pass gives the front shell its thickness.
-            const clear=renderer.getClearColor(screenColor),alpha=renderer.getClearAlpha();
-            camera.layers.set(1);skin.material=rear;
-            renderer.setRenderTarget(back);renderer.setClearColor(0,0);
-            renderer.render(scene,camera);
-            renderer.setRenderTarget(null);renderer.setClearColor(clear,alpha);
-            camera.layers.set(0);skin.material=glass;
-        }
-        optics.draw(renderer,scene);
+        renderer.render(scene,camera);
         return arrived!==null&&now-arrived>.265?armed:0;
     }
     function dispose(){
         scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
-        rear.dispose();back.dispose();optics.dispose();
-        sky.dispose();caustic.dispose();shadow.dispose();depthOnly.dispose();
+        sky.dispose();shadow.dispose();depthOnly.dispose();
     }
     return {render,resize,dispose,activate,reset};
 }
