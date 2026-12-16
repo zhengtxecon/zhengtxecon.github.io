@@ -1,5 +1,33 @@
+/* Shared and inline headers must lay out before the CDN utilities are ready. */
+#main-nav { position: fixed; inset: 0 0 auto; z-index: 50; }
+#main-nav, #main-nav * { box-sizing: border-box; }
+#main-nav a { text-decoration: none; }
+#main-nav button { cursor: pointer; }
+#main-nav .max-w-7xl { max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+#main-nav .nav-row, #main-nav .nav-links, #main-nav .nav-actions, #main-nav .nav-btn {
+    display: flex;
+    align-items: center;
+}
+#main-nav .nav-row { position: relative; justify-content: space-between; height: 56px; }
+#main-nav .nav-row > a { display: flex; white-space: nowrap; }
+#main-nav .nav-links { gap: 1.25rem; }
+#main-nav .nav-actions { flex: none; gap: 12px; }
+#main-nav .view-picker { flex: none; width: max-content; }
+#main-nav #mobile-menu-btn, #main-nav #mobile-menu, #mobile-menu-btn .hidden { display: none; }
+@media (min-width: 1024px) {
+    #main-nav .nav-links { gap: 3rem; }
+}
+@media (max-width: 767px) {
+    #main-nav .nav-links, #main-nav .nav-btn { display: none; }
+    #main-nav #mobile-menu-btn {
+        display: flex; align-items: center; justify-content: center;
+        width: 36px; height: 36px; padding: 0; background: transparent; border: 0;
+    }
+    #main-nav #mobile-menu:not(.hidden) { display: block; }
+    #main-nav #mobile-menu > div { display: flex; flex-direction: column; gap: .75rem; padding-block: 1rem; }
+}
+
 /* The switcher has a single material and silhouette across all three views. */
-#main-nav .nav-actions { gap: 12px; }
 .view-picker {
     position: relative;
     font: 500 13px/1.2 Inter, system-ui, sans-serif;
@@ -76,6 +104,8 @@
     flex-direction: column;
     gap: 9px;
     padding: 6px 6px 9px;
+    background: transparent;
+    border: 0;
     border-radius: 11px;
     font: 500 12px/1.25 Inter,system-ui,sans-serif;
     color: #d9ddec;
@@ -291,9 +321,9 @@ html[data-view=classic] #main-nav #mobile-menu a {
     border: 0;
 }
 html[data-view=classic] #main-nav .nav-brand { color: #202226 !important; font: 600 1.42rem/1.2 var(--serif); letter-spacing: -.03em; }
-html[data-view=classic] #main-nav .h-14 { height: 64px; }
-html[data-view=classic] #main-nav .h-14 > a:first-child { margin-right: auto; }
-html[data-view=classic] #main-nav .h-14 > div { gap: .18rem; }
+html[data-view=classic] #main-nav .nav-row { height: 64px; }
+html[data-view=classic] #main-nav .nav-row > a:first-child { margin-right: auto; }
+html[data-view=classic] #main-nav .nav-row > div { gap: .18rem; }
 html[data-view=classic] #main-nav :is(.nav-link,.nav-btn,#mobile-menu a) { padding: .47rem .78rem; border-radius: 5px; }
 html[data-view=classic] #main-nav .nav-btn > div { display: none; }
 html[data-view=classic] #main-nav :is(.nav-link,.nav-btn,#mobile-menu a):is(:hover, .is-active,[aria-current=page]) {
@@ -305,7 +335,7 @@ html[data-view=classic] #main-nav #mobile-menu { background: var(--paper) !impor
 html[data-view=classic] #main-nav .view-picker { margin-left: .8rem; }
 html[data-view=classic] #main-nav .max-w-7xl { width: min(100% - 40px, var(--reading-width)); padding-inline: 0; }
 @media (max-width: 767px) {
-    html[data-view=classic] #main-nav .h-14 { height: 56px; }
+    html[data-view=classic] #main-nav .nav-row { height: 56px; }
     html[data-view=classic] #main-nav .nav-brand { font-size: 1.16rem; }
     html[data-view=classic] #main-nav .view-picker { margin: 0 .6rem 0 0; padding: 0; border: 0; }
 }
@@ -379,7 +409,7 @@ html[data-reading] main :is(a, button), html[data-reading] footer a {
     text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 }
 html[data-reading] main :is(a,button):hover { text-decoration-color: currentColor; color: var(--type); }
-html[data-reading] :is(.greeting, .fields svg, .fields iconify-icon, .landscape, .portico, .volumes, .paper-sketch, .course-figure, .teaching-award .laurel, .note iconify-icon) { display: none; }
+html[data-reading] :is(.greeting, .fields svg, .fields iconify-icon, .landscape, .portico, .volumes, .paper-sketch, .course-figure, .teaching-award .laurel) { display: none; }
 html[data-reading] #hero-section {
     min-height: 0;
     display: grid;
@@ -438,10 +468,6 @@ html[data-reading] .notebook section { padding: 0; border: none; }
 html[data-reading] .notebook .citations { margin-top: 2rem; }
 html[data-reading] .notebook :is(.total,.source,.updated) { display: inline-flex; gap: .5rem; font-size: 1rem; margin: 0 1.25rem .5rem 0; padding: 0; border: 0; }
 html[data-reading] .notebook :is(.source,.total) span { font: bold 1rem var(--serif); letter-spacing: normal; }
-html[data-reading] .notebook .note { text-decoration: none; padding-block: 1rem; }
-html[data-reading] .note h3 { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-html[data-reading] .notebook :is(.note p,.news-intro,.archive,.note-date) { font-size: .96rem; margin-top: .35rem; }
-html[data-reading] .notebook .archive { padding-top: .75rem; }
 
 html[data-reading] :is(.research-hero, .cv-hero, .teaching-page-header .shell, .blog-post-hero, .collection-hero) {
     display: block;
@@ -535,7 +561,6 @@ html[data-reading] footer .pt-8 { padding-top: .8rem; }
     html[data-reading] #hero-section .actions { gap: .5rem 1rem; }
     html[data-reading] #hero-section .actions a { flex: none; font-size: .95rem; }
     html[data-reading] .cv-side { padding-right: 0; }
-    html[data-reading] .note { grid-template-columns: 1fr; }
 }
 
 /* Classic uses a narrow text measure and reserves serif type for the hierarchy. */
@@ -556,7 +581,7 @@ html[data-view=classic] body {
     }
     & :is(main,header,section) h1 { font-size: clamp(2rem,4vw,2.6rem); font-weight: 700; }
     & :is(main,header,section) :is(h2,#focus) { font-size: clamp(1.48rem,3vw,1.76rem); font-weight: 600; }
-    & main :is(.note,.paper-copy,.teaching-course,.entry) h3 { font: 500 1.1rem/1.4 var(--body-face); letter-spacing: -.012em; color: #242b34; }
+    & main :is(.paper-copy,.teaching-course,.entry) h3 { font: 500 1.1rem/1.4 var(--body-face); letter-spacing: -.012em; color: #242b34; }
     & main :is(p,li,address,.research-intro) { font: inherit; line-height: 1.68; }
     & :is(main,footer) :is(a,button) { text-decoration: none; }
     & :is(main,footer) :is(a,button):hover { text-decoration: underline; text-underline-offset: .2em; }
@@ -602,13 +627,6 @@ html[data-view=classic] body {
     }
     & .interests .fields a + a { border-block: 0; border-left: var(--rule); padding-left: 2rem; }
     & .interests .fields a span { display: block; max-width: 21ch; }
-    & .notebook :is(.news-intro,.note p,.note-date,.archive) { color: #545d67; font: 400 .97rem/1.6 var(--body-face); margin: 0; }
-    & .notebook .note { grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1.2rem 0; }
-    & .notebook .note-date { grid-column: auto; flex-direction: column; gap: .2rem; }
-    & .notebook .note h3 { font-size: 1.1rem; color: var(--accent); margin-bottom: .25rem; text-decoration: none; }
-    & .notebook .note:hover { text-decoration: none; }
-    & .notebook .note:hover h3 { text-decoration: underline; }
-    & .notebook .note-date span { font-size: .88rem; color: #68717c; }
     & .notebook :is(.source,.total) span { font: 600 1rem var(--body-face); }
 
     /* Preserve the association between each academic year and its own lecturers. */
@@ -747,8 +765,6 @@ html[data-view=classic] .research-main {
         & .interests .fields { grid-template-columns: 1fr; gap: .6rem; padding-bottom: 2.5rem; }
         & .interests .fields a + a { padding: 0; border: 0; }
         & .interests .fields a span { max-width: none; }
-        & .notebook .note { grid-template-columns: 1fr; gap: .35rem; }
-        & .notebook .note-date { flex-direction: row; gap: .8rem; font-size: .87rem; }
         & .teaching-award .award-label { display: block; }
         & .course-year { grid-template-columns: 5.45rem 1fr; column-gap: .65rem; font-size: .91rem; }
         & .course-year p { grid-column: 1 / -1; margin-top: .25rem; }

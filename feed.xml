@@ -1,21 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Tianxiang Zheng · News</title>
-    <link>https://zhengtxecon.github.io/</link>
+    <title>Tianxiang Zheng · Tools</title>
+    <link>https://zhengtxecon.github.io/blog-tools.html</link>
     <atom:link href="https://zhengtxecon.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Thoughts, updates, and tools from Tianxiang Zheng on applied microeconomics, labour, development, teaching, and AI workflows.</description>
+    <description>Tools and AI workflows for research and teaching by Tianxiang Zheng.</description>
     <language>en-GB</language>
     <lastBuildDate>Wed, 09 Sep 2026 00:00:00 +0100</lastBuildDate>
-
-    <item>
-      <title>Lead Teaching Assistant for ECON0002 Economics, 2026–2027</title>
-      <link>https://zhengtxecon.github.io/blog-teaching.html#econ0002-lead-ta-2026</link>
-      <guid isPermaLink="true">https://zhengtxecon.github.io/blog-teaching.html#econ0002-lead-ta-2026</guid>
-      <pubDate>Wed, 09 Sep 2026 00:00:00 +0100</pubDate>
-      <category>Teaching Updates</category>
-      <description>I will be the Lead Teaching Assistant for ECON0002 Economics at University College London in the 2026–2027 academic year.</description>
-    </item>
 
     <item>
       <title>Beyond the Usage Bar: Estimating Codex Tokens with ccusage</title>
@@ -59,16 +50,6 @@
       <category>AI workflow</category>
       <category>How I (Almost) AI Everything</category>
       <description><![CDATA[First entry in the How I (Almost) AI Everything series, mapping the workflow for an AI-assisted scheduling assistant that keeps fieldwork aligned.]]></description>
-    </item>
-
-    <item>
-      <title>Data, Technology, and Firm Dynamics: An LLM-Based Analysis</title>
-      <link>https://zhengtxecon.github.io/assets/files/data_tech_extended.pdf</link>
-      <guid isPermaLink="false">research-data-technology-firm-dynamics</guid>
-      <pubDate>Fri, 28 Feb 2025 09:00:00 +0000</pubDate>
-      <category>Research Updates</category>
-      <category>Firm technology adoption</category>
-      <description><![CDATA[An extended abstract using LLM-based MD&A text extraction to study data usage, technology adoption, and firm dynamics among Chinese listed firms.]]></description>
     </item>
 
   </channel>

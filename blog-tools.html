@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Tools updates from Tianxiang Zheng, exploring AI-enhanced workflows and automation for research and teaching.">
-    <title>Tools · News · Tianxiang Zheng</title>
+    <title>Tools · Tianxiang Zheng</title>
     <link rel="canonical" href="https://zhengtxecon.github.io/blog-tools.html">
     <meta property="og:title" content="Tools · Tianxiang Zheng">
     <meta property="og:description" content="Follow the How I (Almost) AI Everything series and other tooling experiments for collaborative research and teaching.">
@@ -15,7 +15,7 @@
     <meta name="twitter:title" content="Tools · Tianxiang Zheng">
     <meta name="twitter:description" content="Follow the How I (Almost) AI Everything series and other tooling experiments for collaborative research and teaching.">
     <meta name="twitter:image" content="https://zhengtxecon.github.io/assets/images/profile.jpg">
-    <link rel="alternate" type="application/rss+xml" title="Tianxiang Zheng · News feed" href="feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="Tianxiang Zheng · Tools feed" href="feed.xml">
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" />
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
@@ -90,8 +90,8 @@
         #main-nav.nav-scrolled #mobile-menu a { color: rgba(226,232,240,0.85) !important; }
         #main-nav.nav-scrolled #mobile-menu a:hover { color: rgba(255,255,255,1) !important; }
     </style>
-    <link rel="stylesheet" href="assets/css/views.css">
-    <script src="assets/js/views.js"></script>
+    <link rel="stylesheet" href="assets/css/views.css?v=20261216-2">
+    <script src="assets/js/views.js?v=20261216-1"></script>
 </head>
 <body class="bg-forest-50 text-slate-800 antialiased selection:bg-blue-600/30 selection:text-white overflow-x-hidden relative">
 
@@ -106,31 +106,29 @@
 <!-- Navigation -->
 <nav id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-150">
     <div class="relative">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between relative">
+        <div class="nav-row max-w-7xl">
             <a href="index.html" class="flex items-center gap-3">
                 <span class="nav-brand text-sm font-semibold tracking-tight text-slate-900 transition-colors duration-300">Tianxiang Zheng</span>
             </a>
-            <div class="hidden md:flex items-center gap-5 lg:gap-12 text-xs font-semibold tracking-[0.2em] uppercase">
+            <div class="nav-links text-xs font-semibold tracking-[0.2em] uppercase">
                 <a href="research.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">Research</a>
                 <a href="teaching.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">Teaching</a>
                 <a href="cv.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">CV</a>
-                <a href="blog.html" class="nav-link is-active text-slate-900 transition-colors duration-300">News</a>
             </div>
-            <div class="flex items-center gap-6">
-                <button onclick="window.location.href='contact.html'" class="nav-btn hidden md:inline-flex px-5 py-2 text-xs font-semibold tracking-[0.2em] uppercase text-slate-900 border border-slate-300/70 rounded-full bg-white/40 hover:bg-white/60 transition-colors duration-300">Contact</button>
-                <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-700 hover:text-slate-900 transition-colors" aria-label="Toggle menu">
+            <div class="nav-actions">
+                <button onclick="window.location.href='contact.html'" class="nav-btn px-5 py-2 text-xs font-semibold tracking-[0.2em] uppercase text-slate-900 border border-slate-300/70 rounded-full bg-white/40 hover:bg-white/60 transition-colors duration-300">Contact</button>
+                <button id="mobile-menu-btn" class="rounded-lg text-slate-700 hover:text-slate-900 transition-colors" aria-label="Toggle menu">
                     <iconify-icon icon="lucide:menu" width="20" id="menu-icon-open"></iconify-icon>
                     <iconify-icon icon="lucide:x" width="20" id="menu-icon-close" class="hidden"></iconify-icon>
                 </button>
             </div>
         </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-2xl border-t border-slate-200/60">
+    <div id="mobile-menu" class="hidden bg-white/90 backdrop-blur-2xl border-t border-slate-200/60">
         <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
             <a href="research.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Research</a>
             <a href="teaching.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Teaching</a>
             <a href="cv.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">CV</a>
-            <a href="blog.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">News</a>
             <a href="contact.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Contact</a>
         </div>
     </div>
@@ -142,7 +140,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div class="lg:col-span-8">
                 <div class="reveal flex items-center gap-2 mb-4">
-                    <a href="blog.html" class="text-[10px] font-mono tracking-[0.2em] uppercase text-slate-500 hover:text-slate-700 transition-colors">News</a>
+                    <a href="index.html" class="text-[10px] font-mono tracking-[0.2em] uppercase text-slate-500 hover:text-slate-700 transition-colors">Home</a>
                     <span class="text-slate-400">/</span>
                     <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-amber-600">Tools</span>
                 </div>
@@ -336,18 +334,6 @@
                     <span class="text-xs text-slate-400 font-medium flex items-center gap-1.5"><iconify-icon icon="lucide:hourglass" width="12"></iconify-icon> Researching</span>
                 </div>
             </article>
-        </div>
-
-        <!-- Tag Library -->
-        <div class="reveal mt-16">
-            <h3 class="text-lg font-medium text-slate-900 mb-4 tracking-tight">Tools tag library</h3>
-            <p class="text-sm text-slate-600 font-light mb-6">Skim the tags to find adjacent experiments and reusable assets.</p>
-            <div class="flex flex-wrap gap-3">
-                <a href="blog.html#tag-ai-workflow" class="px-4 py-2 text-xs font-medium text-slate-700 bg-white/60 backdrop-blur-sm border border-slate-200/60 rounded-full hover:border-blue-300/50 hover:text-blue-700 transition-all">AI workflow</a>
-                <a href="blog.html#tag-productivity" class="px-4 py-2 text-xs font-medium text-slate-700 bg-white/60 backdrop-blur-sm border border-slate-200/60 rounded-full hover:border-blue-300/50 hover:text-blue-700 transition-all">Productivity tooling</a>
-                <a href="blog.html#tag-change-management" class="px-4 py-2 text-xs font-medium text-slate-700 bg-white/60 backdrop-blur-sm border border-slate-200/60 rounded-full hover:border-blue-300/50 hover:text-blue-700 transition-all">Change management</a>
-                <a href="blog.html#tag-integrations" class="px-4 py-2 text-xs font-medium text-slate-700 bg-white/60 backdrop-blur-sm border border-slate-200/60 rounded-full hover:border-blue-300/50 hover:text-blue-700 transition-all">Integrations</a>
-            </div>
         </div>
 
         <!-- Series Archive Link -->

@@ -14,9 +14,9 @@ and downloadable files only. There is no build step and no `package.json`.
 ├── cv.html                     # Curriculum vitae
 ├── research.html               # Research portfolio
 ├── teaching.html               # Teaching portfolio and resources
-├── blog.html                   # Blog landing page
-├── blog-research.html          # Research update collection
-├── blog-teaching.html          # Teaching update collection
+├── blog.html                   # Legacy redirect to the homepage
+├── blog-research.html          # Legacy redirect to Research
+├── blog-teaching.html          # Legacy redirect to Teaching
 ├── blog-tools.html             # Tools / workflow collection
 ├── contact.html                # Contact form
 ├── thank-you.html              # Form submission return page

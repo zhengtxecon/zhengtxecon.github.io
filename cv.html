@@ -20,8 +20,8 @@
     <link rel="stylesheet" href="assets/css/content-shell.css">
     <link rel="stylesheet" href="assets/css/cv.css?v=20261213-5">
     <script src="assets/js/cv.js?v=20261213-3" defer></script>
-    <link rel="stylesheet" href="assets/css/views.css">
-    <script src="assets/js/views.js"></script>
+    <link rel="stylesheet" href="assets/css/views.css?v=20261216-2">
+    <script src="assets/js/views.js?v=20261216-1"></script>
 </head>
 
 <body class="content-page bg-forest-50 text-slate-800 antialiased selection:bg-blue-600/30 selection:text-white overflow-x-hidden relative">
@@ -37,38 +37,36 @@
 <!-- Nav (match homepage) -->
 <nav id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-150">
     <div class="relative">
-        <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between relative">
+        <div class="nav-row max-w-7xl">
             <!-- Brand -->
             <a href="index.html" class="flex items-center gap-3">
                 <span class="nav-brand text-sm font-semibold tracking-tight text-slate-900 transition-colors duration-300">Tianxiang Zheng</span>
             </a>
 
             <!-- Links -->
-            <div class="hidden md:flex items-center gap-5 lg:gap-12 text-xs font-semibold tracking-[0.2em] text-slate-700 uppercase">
+            <div class="nav-links text-xs font-semibold tracking-[0.2em] text-slate-700 uppercase">
                 <a href="research.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">Research</a>
                 <a href="teaching.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">Teaching</a>
                 <a href="cv.html" aria-current="page" class="nav-link is-active text-slate-900 transition-colors duration-300">CV</a>
-                <a href="blog.html" class="nav-link text-slate-700 hover:text-slate-900 transition-colors duration-300">News</a>
             </div>
 
             <!-- Actions -->
-            <div class="flex items-center gap-6">
-                <button onclick="window.location.href='contact.html'" class="nav-btn hidden md:inline-flex px-5 py-2 text-xs font-semibold tracking-[0.2em] uppercase text-slate-900 border border-slate-300/70 rounded-full bg-white/40 hover:bg-white/60 transition-colors duration-300">
+            <div class="nav-actions">
+                <button onclick="window.location.href='contact.html'" class="nav-btn px-5 py-2 text-xs font-semibold tracking-[0.2em] uppercase text-slate-900 border border-slate-300/70 rounded-full bg-white/40 hover:bg-white/60 transition-colors duration-300">
                     Contact
                 </button>
-                <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-700 hover:text-slate-900 transition-colors" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                <button id="mobile-menu-btn" class="rounded-lg text-slate-700 hover:text-slate-900 transition-colors" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
                     <iconify-icon icon="lucide:menu" width="20" id="menu-icon-open"></iconify-icon>
                     <iconify-icon icon="lucide:x" width="20" id="menu-icon-close" class="hidden"></iconify-icon>
                 </button>
             </div>
         </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-2xl border-t border-slate-200/60">
+    <div id="mobile-menu" class="hidden bg-white/90 backdrop-blur-2xl border-t border-slate-200/60">
         <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
             <a href="research.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Research</a>
             <a href="teaching.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Teaching</a>
             <a href="cv.html" aria-current="page" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">CV</a>
-            <a href="blog.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">News</a>
             <a href="contact.html" class="text-sm font-semibold tracking-[0.1em] uppercase text-slate-700 hover:text-blue-600 py-2 transition-colors">Contact</a>
         </div>
     </div>

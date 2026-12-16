@@ -47,7 +47,6 @@
         function mount() {
             const mobile = document.getElementById('mobile-menu-btn');
             if (!mobile) return false;
-            mobile.parentElement.classList.add('nav-actions');
             mobile.before(picker);
             return true;
         }
@@ -84,7 +83,7 @@
             stage.setAttribute('role', 'region');
             stage.setAttribute('aria-label', 'Interactive portfolio');
             const page = location.pathname.split('/').pop() || 'index.html';
-            const section = page.startsWith('blog') || document.body.dataset.root === '../' ? 'blog'
+            const section = page.startsWith('blog') || document.body.dataset.root === '../' ? 'index'
                 : page === 'citations.html' ? 'research' : page === 'thank-you.html' ? 'contact'
                 : page.split('.')[0];
             stage.dataset.section = section;
@@ -102,7 +101,7 @@
             // Direct references, long-form posts and the complete reading pages
             // keep their original anchors and never start under a full-screen tour.
             if (location.hash || new URL(location.href).searchParams.has('read') ||
-                !/^(index|research|teaching|cv|blog|contact)\.html$/.test(page) || document.body.dataset.root === '../') {
+                !/^(index|research|teaching|cv|contact)\.html$/.test(page) || document.body.dataset.root === '../') {
                 stage.className = 'city-reader';
                 const link = document.createElement('a');
                 link.href = new URL(section + '.html?view=immersive', base);
@@ -111,7 +110,7 @@
                 session.ready = Promise.resolve();
                 return session;
             }
-            session.ready = import(new URL('assets/js/study.js', base)).then(module => {
+            session.ready = import(new URL('assets/js/study.js?v=20261216-1', base)).then(module => {
                 if (signal.aborted) return;
                 module.showStudy({ stage, section, base, signal });
                 // Let WebGL draw before capturing the destination of the transition.
@@ -131,7 +130,7 @@
             if (scrollY <= 80) return null;
             const point = document.elementFromPoint(innerWidth / 2, 100);
             if (point?.closest('#study')) return null;
-            const entries = 'article:not(.blog-post), .entry, .note, .blog-post-content :is(p,h2,h3,pre,li), .cv-sections h2';
+            const entries = 'article:not(.blog-post), .entry, .blog-post-content :is(p,h2,h3,pre,li), .cv-sections h2';
             const marker = point?.closest(entries) || Array.from(main.querySelectorAll(entries)).find(el => {
                 const rect = el.getBoundingClientRect();
                 return rect.bottom > 100 && rect.top < innerHeight;

@@ -2,10 +2,10 @@ import { film } from './london.js';
 import { sculpture } from './crystal-hand.js';
 import { Vector3, WebGLRenderer } from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js';
 
-const pages=['index','research','teaching','cv','blog','contact'];
-const titles=['Home','Research','Teaching','CV','News','Contact'];
-const actions=['About me','Paper details','Course details','View CV','Read update','Contact details'];
-const loci=['','The neighbourhood','The portico','Academic journey','South Bank','Bloomsbury'];
+const pages=['index','research','teaching','cv','contact'];
+const titles=['Home','Research','Teaching','CV','Contact'];
+const actions=['About me','Paper details','Course details','View CV','Contact details'];
+const loci=['','The neighbourhood','The portico','Academic journey','Bloomsbury'];
 const num=i=>String(i+1).padStart(2,'0');
 const text=el=>el?.textContent.replace(/\s+/g,' ').trim()||'';
 const arrow='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
@@ -33,10 +33,6 @@ function entries(doc,id) {
     if(id===3)return list('.entry[id^="degree-"]').reverse().map(p=>({
         id:p.id,title:text(p.querySelector('h3')),meta:text(p.querySelector('.period')),
         body:Array.from(p.querySelectorAll('p'),text),link:one('a.download')?.getAttribute('href'),label:'Download CV (PDF)'
-    }));
-    if(id===4)return list('main article').filter(a=>a.querySelector('h3')).map(p=>({
-        id:p.id,title:text(p.querySelector('h3')),meta:text(p.querySelector('time')),
-        body:[text(p.querySelector('h3 + p'))],link:p.querySelector('a[href]')?.getAttribute('href'),label:'Read post'
     }));
     const emails=list('address a[href^="mailto:"]').map(text);
     return [{title:emails[0],meta:'UCL Economics',body:[emails[1],one('address:not(:has(a))')?.innerHTML.split(/<br\s*\/?>/i).map(s=>s.trim()).join('\n')],
@@ -72,7 +68,7 @@ export function showStudy({stage, section, base, signal}) {
         <div class="city-pins"></div>
         <nav class="city-dots" aria-label="Chapters">${titles.map((name,i)=>`<button data-jump="${i}" aria-label="${name}"><span>${name}</span></button>`).join('')}</nav>
         <div class="city-bottom">
-            <button class="city-count" aria-label="Next chapter"><strong></strong><i></i>06</button>
+            <button class="city-count" aria-label="Next chapter"><strong></strong><i></i>${num(pages.length-1)}</button>
             <button class="city-scroll">${arrow}<span>Scroll to explore</span></button>
             <button class="city-index">Index <i></i></button>
         </div>
@@ -127,9 +123,9 @@ export function showStudy({stage, section, base, signal}) {
         copy.classList.toggle('city-home',i===0);
         $('.city-location span').textContent=loci[i];
         $('.city-count strong').textContent=num(i);
-        $('.city-scroll span').textContent=i===5?'Back to start':'Scroll to explore';
-        $('.city-scroll').setAttribute('aria-label',i===5?'Back to start':'Scroll to explore');
-        $('.city-scroll').classList.toggle('return',i===5);
+        $('.city-scroll span').textContent=i===pages.length-1?'Back to start':'Scroll to explore';
+        $('.city-scroll').setAttribute('aria-label',i===pages.length-1?'Back to start':'Scroll to explore');
+        $('.city-scroll').classList.toggle('return',i===pages.length-1);
         dots.forEach((d,j)=>d.setAttribute('aria-current',String(i===j)));
         pins.replaceChildren();
         update();
@@ -266,7 +262,7 @@ export function showStudy({stage, section, base, signal}) {
         if(['ArrowDown','PageDown'].includes(e.key))go(chapter+1);
         else if(['ArrowUp','PageUp'].includes(e.key))go(Math.max(0,chapter-1));
         else if(e.key==='Home')go(0);
-        else if(e.key==='End')go(5);
+        else if(e.key==='End')go(pages.length-1);
         else if(e.key==='ArrowRight')select(index+1);
         else if(e.key==='ArrowLeft')select(index-1);
         else return;
@@ -297,7 +293,8 @@ export function showStudy({stage, section, base, signal}) {
             const destination=hand.render(time,dt,mouse,intro);
             if(destination&&chapter===0)go(destination,false,true);
         }
-        else world.render(time,position,mouse,zoom,intro);
+        // Contact remains the last camera stop. The river is now only a waypoint.
+        else world.render(time,position+Math.max(0,position-3),mouse,zoom,intro);
         pins.hidden=u<.85||dialog.open;
         if(!pins.hidden)for(const pin of pins.children) {
             const [x,y]=world.project(pin.point);

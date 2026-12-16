@@ -151,19 +151,6 @@ Update metrics in hero section:
 
 `index.html`
 
-### Update News Section
-
-```html
-<article class="news-card">
-    <div class="news-card__meta">
-        <span class="news-card__date">January 2026</span>
-        <span class="news-card__tag">News</span>
-    </div>
-    <h3><a href="#">News Headline</a></h3>
-    <p>News description...</p>
-</article>
-```
-
 ### Update Hero Section
 
 ```html
