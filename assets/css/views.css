@@ -1,3 +1,45 @@
+/* The shared header can arrive after Tailwind has scanned the page.
+   Keep its decorative layers out of document flow from the first paint. */
+.site-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #eff6ff;
+}
+.site-backdrop::before, .site-backdrop > .hero-grid, .site-backdrop::after {
+    position: absolute;
+    inset: 0;
+}
+.site-backdrop::before {
+    content: "";
+    background: url("https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0dd9b13b-ea30-4e17-8a26-53d1f9d1c6d3_3840w.webp") center / cover no-repeat;
+    filter: blur(12px) brightness(.52) contrast(1.05) saturate(1.15);
+    transform: scale(1.1);
+}
+/* Content pages have always shown the full photograph at its natural ratio. */
+.content-page .site-backdrop::before {
+    bottom: auto;
+    aspect-ratio: 2912 / 1632;
+}
+.site-backdrop::after {
+    content: "";
+    background:
+        linear-gradient(rgb(239 246 255 / 80%), transparent, rgb(11 31 58 / 70%)),
+        linear-gradient(rgb(219 234 254 / 90%), rgb(239 246 255 / 50%), rgb(219 234 254 / 55%));
+}
+
+/* Base styles only when the external reset is unavailable. */
+@layer base {
+    .content-page, .content-page *, .content-page *::before, .content-page *::after { box-sizing: border-box; }
+    .content-page a { color: inherit; text-decoration: none; }
+    .teaching-main :is(dl, dd, p) { margin: 0; }
+    #main-nav .nav-brand { color: #0f172a; font-size: .875rem; font-weight: 600; letter-spacing: -.025em; }
+    #main-nav #mobile-menu { background-color: rgb(255 255 255 / 90%); }
+    #main-nav #mobile-menu a { padding-block: .5rem; }
+}
+
 /* Shared and inline headers must lay out before the CDN utilities are ready. */
 #main-nav { position: fixed; inset: 0 0 auto; z-index: 50; }
 #main-nav, #main-nav * { box-sizing: border-box; }
@@ -261,7 +303,7 @@ html[data-reading] body {
     --color-brand: var(--accent);
     --color-background: var(--paper);
 }
-html[data-reading] :is(body, #header-placeholder) > :is(.fixed.-z-10, [data-alpha-mask]) { display: none; }
+html[data-reading] :is(.site-backdrop, [data-alpha-mask]) { display: none; }
 html[data-view=classic] {
     --paper: #faf8f2;
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .61' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.073' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
@@ -665,7 +707,7 @@ html[data-view=classic] .research-main {
         font-size: .91rem;
     }
     & .paper-meta time { border: 0; padding: 0; margin: 0; }
-    & .paper-meta time::after { content: ' ·'; }
+    & .paper-meta time::after { content: ' 路'; }
     @media (min-width: 761px) {
         & .paper-copy .paper-meta { position: relative; }
         & .paper-meta::before {
