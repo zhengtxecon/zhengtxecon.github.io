@@ -189,7 +189,7 @@
     width: 27%;
     aspect-ratio: 5/6;
     border-radius: 2px;
-    background: url('../images/profile.jpg') center/cover;
+    background: url('../images/profile-suit.jpg') center/cover;
 }
 [data-mode=glass] .view-preview {
     background:
