@@ -183,13 +183,17 @@
         linear-gradient(#305477 0 0) 58% 79% / 19% 7%, #faf9f6;
     background-repeat: no-repeat;
 }
+/* The face is 1.4% right of center. Trim twice that from the left edge. */
+img[src$="/profile-suit.jpg"] {
+    object-view-box: inset(0 0 0 2.8%);
+}
 .view-preview i {
     position: absolute;
     inset: 31% auto auto 10%;
     width: 27%;
     aspect-ratio: 5/6;
     border-radius: 2px;
-    background: url('../images/profile-suit.jpg') center/cover;
+    background: url('../images/profile-suit.jpg') right center / 102.88% auto no-repeat;
 }
 [data-mode=glass] .view-preview {
     background:
