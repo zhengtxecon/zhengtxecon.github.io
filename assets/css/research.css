@@ -115,7 +115,7 @@
 }
 .byline a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(23 62 145 / 38%); }
 .journal, .venues { margin-top: .4rem; font-size: .875rem; }
-.venues span, .paper-panel span { color: var(--ink); font-weight: 500; }
+.venues span { color: var(--ink); font-weight: 500; }
 .paper-link {
     position: absolute;
     top: 50%;
@@ -164,9 +164,24 @@
     line-height: 1.8;
     font-size: .9375rem;
 }
-.paper-panel p { overflow: hidden; min-height: 0; }
+.paper-panel > * { overflow: hidden; min-height: 0; }
 .paper-panel p::before { content: ""; display: block; height: .875rem; }
 .paper-panel[inert] { grid-template-rows: 0fr; opacity: 0; }
+
+.presentations { line-height: 1.6; }
+.presentations dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .75rem 1.25rem;
+}
+html:not([data-reading]) .presentations dl { margin-top: .875rem; }
+.presentations dt { color: #385a80; font-weight: 600; font-variant-numeric: tabular-nums; }
+.presentations ul { list-style: none; padding: 0; margin: 0; }
+.presentations small { font-size: .85em; color: var(--slate-600); }
+.presentations li span { display: inline-block; }
+.presentations sup { font-size: .9em; color: var(--link); }
+.presentations > small { display: block; margin-top: .875rem; }
+
 .research-list :is(button, a):hover { color: #0c3276; text-decoration-color: currentColor; }
 .paper-link:hover { background: rgb(237 246 255 / 52%); border-color: var(--link); }
 .paper-link:hover svg { transform: translate(2px,-2px); }
@@ -203,6 +218,10 @@
     .paper-actions:not([hidden]) { gap: 1rem; margin-right: .875rem; }
     .paper-actions button { font-size: .8125rem; padding-block: .5rem; }
     .paper-panel { font-size: .875rem; }
+    .presentations dl { display: block; }
+    .presentations dt { margin-bottom: .2rem; }
+    .presentations dd + dt { margin-top: .875rem; }
+    .presentations li + li { margin-top: .35rem; }
     .paper-link { margin-top: .375rem; gap: 0; }
     .paper-link span { display: none; }
 }
