@@ -28,6 +28,37 @@ body:hover { scrollbar-color: rgba(148,163,184,0.35) transparent; }
     html { scrollbar-width: none; }
 }
 
+/* The fetched footer must lay out even when CDN utilities are unavailable. */
+.site-footer {
+    position: relative;
+    z-index: 10;
+    padding: 5rem 0 2.5rem;
+    border-top: 1px solid rgb(255 255 255 / 6%);
+    background: rgb(255 255 255 / 30%);
+    color: #475569;
+}
+.site-footer, .site-footer * { box-sizing: border-box; }
+.site-footer .footer-shell { max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+.site-footer .footer-main { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 2rem; margin-bottom: 3rem; }
+.site-footer .footer-main > div { min-width: 0; }
+.site-footer .footer-brand { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.site-footer .footer-brand > div { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #2563eb; }
+.site-footer .footer-brand > span { color: #0f172a; font-size: 1rem; font-weight: 600; letter-spacing: -.025em; text-transform: uppercase; }
+.site-footer .footer-description { margin: 0; font-size: .75rem; font-weight: 300; line-height: 1.625; }
+.site-footer .footer-emails { display: flex; flex-direction: column; gap: .25rem; margin-top: .75rem; color: #334155; font-size: .875rem; font-weight: 500; }
+.site-footer .footer-emails a { display: flex; align-items: center; gap: .5rem; overflow-wrap: anywhere; }
+.site-footer iconify-icon { display: inline-flex; flex: none; }
+.site-footer .footer-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: .75rem; font-weight: 500; }
+.site-footer .footer-bottom { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 2rem; border-top: 1px solid rgb(255 255 255 / 6%); }
+.site-footer .footer-copyright { margin: 0; font-size: .625rem; letter-spacing: .05em; text-transform: uppercase; }
+.site-footer .footer-social { display: flex; gap: 1.5rem; }
+.site-footer a { color: inherit; text-decoration: none; }
+.site-footer a:hover { color: #0f172a; }
+@media (min-width: 768px) {
+    .site-footer .footer-main, .site-footer .footer-bottom { flex-direction: row; align-items: center; }
+    .site-footer .footer-links { flex-shrink: 0; }
+}
+
 /* Grid background rendered by the injected header */
 .hero-grid {
     background-image:

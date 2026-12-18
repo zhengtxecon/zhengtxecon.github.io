@@ -172,7 +172,7 @@
 .teaching-roles dt { font-variant-numeric: tabular-nums; }
 .teaching-roles strong { color: var(--course-blue); }
 .teaching-main a:hover { color: var(--course-blue); text-decoration-color: currentColor; }
-.teaching-main + #contact footer {
+html:not([data-reading]) .teaching-main + #contact footer {
     background-color: rgb(228 238 250 / 74%);
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
