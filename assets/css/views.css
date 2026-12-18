@@ -711,7 +711,7 @@ html[data-view=classic] .research-main {
         font-size: .91rem;
     }
     & .paper-meta time { border: 0; padding: 0; margin: 0; }
-    & .paper-meta time::after { content: ' 路'; }
+    & .paper-meta time::after { content: ' \00B7'; }
     @media (min-width: 761px) {
         & .paper-copy .paper-meta { position: relative; }
         & .paper-meta::before {
