@@ -16,6 +16,7 @@
 - Nested blog pages require `data-root="../"` for shared links. Serve previews over HTTP because partials and citation data are fetched.
 - Old alternate homepage URLs redirect to `index.html`; they are compatibility routes, not design references.
 - `citations.html` reads `assets/data/citations.json` using `assets/js/citations.js`; retain its deduplication and snapshot semantics.
+- Keep scheduled talks in the same `Presentations:` list as other talks, newest first. Use the year followed by `(scheduled)` without month or day. Mark talks presented by coauthors with `*` and include the legend `* Presented by co-authors` on the research page and CV.
 
 ## Changes and checks
 

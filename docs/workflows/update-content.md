@@ -63,6 +63,8 @@ This workflow covers updating content on existing pages without structural chang
 
 `research.html`
 
+Keep scheduled talks in the same `Presentations:` list as other talks, newest first. Use only the year followed by `(scheduled)`, for example `Duke (Fuqua), 2027 (scheduled)*`. Mark talks presented by coauthors with `*` and include the legend `* Presented by co-authors`. Apply the same year-only and coauthor-marking convention to the web CV and LaTeX CV; the CV year row supplies the year.
+
 ### Add New Research Project
 
 ```html
